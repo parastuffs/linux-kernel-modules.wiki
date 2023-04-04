@@ -2,4 +2,7 @@
 
 Through these pages, you should learn how to build your own linux kernel module (LKM) for an embedded platform such as the Beaglebone Black (BBB).
 
-Start by [flashing a Linux distribution on an SD card](https://github.com/parastuffs/linux-kernel-modules/wiki/Linux-installation), [establish a connection with the board](https://github.com/parastuffs/linux-kernel-modules/wiki/Board-communication), prepare the cross-compilation toolchain and finally build your first LKM for the BBB.
+1. [Flash a Linux distribution on an SD card](https://github.com/parastuffs/linux-kernel-modules/wiki/Linux-installation).
+2. [Establish a connection with the board](https://github.com/parastuffs/linux-kernel-modules/wiki/Board-communication).
+3. [Prepare the cross-compilation toolchain](https://github.com/parastuffs/linux-kernel-modules/wiki/Cross-compilation-toolchain).
+4. [Build your first LKM for the BBB](https://github.com/parastuffs/linux-kernel-modules/wiki/Your-first-embedded-LKM).
