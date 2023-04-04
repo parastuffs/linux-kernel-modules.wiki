@@ -2,3 +2,5 @@
   * [Install Linux](https://github.com/parastuffs/linux-kernel-modules/wiki/Linux-installation)
   * [Communicate with the board](https://github.com/parastuffs/linux-kernel-modules/wiki/Board-communication)
   * [Set the cross-compilation toolchain](https://github.com/parastuffs/linux-kernel-modules/wiki/Cross-compilation-toolchain)
+## Kernel modules
+  * [Hello World -- Start here](https://github.com/parastuffs/linux-kernel-modules/wiki/Your-first-embedded-LKM)
