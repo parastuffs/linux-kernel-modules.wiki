@@ -17,6 +17,7 @@ Connect them correctly to a USB-to-UART converter:
 
 Once it's done, power the board.
 You should see a new device appear in your `/dev` directory, such as `/dev/ttyUSB0`.
+Note that if you're using a virtual machine, you might need to activate the USB to UART converter (see [this screenshot](https://raw.githubusercontent.com/wiki/parastuffs/linux-kernel-modules/images/VM-FTDI.png)).
 
 We can now connect to that device, for example using `picocom` (you may need to install it first).
 According to [eLinux wiki](https://elinux.org/Beagleboard:BeagleBone_Black_Serial), the baudrate is 115200 and all other communication parameters are the defaults.
@@ -26,6 +27,8 @@ $ picocom -b 115200 /dev/ttyUSB0
 ```
 Press the reset button next to the USB port on the board to witness the full booting procedure.
 You should then be welcomed with a login prompt with  default login:password `debian:temppwd` if you installed the [pre-built image](picocom -b 115200 /dev/ttyUSB0).
+
+Pay attention to the first few lines of the `picocom` output when you establish a connection, it's actually telling you how to properly leave the session!
 
 
 
@@ -75,6 +78,8 @@ We can thus connect to the board like so:
 ```
 $ ssh debian@192.168.7.2
 ```
+
+We can leave the session by typing `exit` in the terminal.
 
 
 
