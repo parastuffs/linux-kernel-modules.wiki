@@ -1,1 +1,1 @@
-[[/images/cape-headers-digital.png|BBB GPIOs map]]
+<p style="text-align: center;">[[/images/cape-headers-digital.png|BBB GPIOs map]]</p>
