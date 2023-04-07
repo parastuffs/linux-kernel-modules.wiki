@@ -4,6 +4,9 @@ In particular, we will need:
 - The Linux kernel source code corresponding to the one running on the board
 - To build said kernel using the toolchain
 
+## Set up your local environment
+Install the relevant development package for your local Linux distribution: `build-essential` for Debian and `base-devel` for Manjaro (Arch).
+
 ## Install the right cross-compilation toolchain
 The BBB is rocking a an [AM3358 Sitara processor from Texas Instruments](https://www.ti.com/product/AM3358), based on an Arm Cortex-A8.
 As such, we can fetch the GNU toolchain directly [from Arm](https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads).
