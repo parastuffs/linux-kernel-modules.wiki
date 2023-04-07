@@ -1,0 +1,1 @@
+[[/images/cape-headers-digital.png|BBB GPIOs map]]
