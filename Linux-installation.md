@@ -1,4 +1,4 @@
-This page is dedicated to the installation of a Linux distribution on the board.
+This page is dedicated to the installation of a Linux distribution **on the board**.
 
 The BBB board has both embedded eMMC memory has well as a microSD card port.
 
