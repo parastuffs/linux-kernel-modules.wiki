@@ -150,6 +150,20 @@ static ssize_t driver_write(struct file *File, const char *user_buffer, size_t c
 }
 ```
 
+Create a Makefile like for any LKM and don't forget to export the `CROSS_COMPILE` and `ARCH` variables.
+```Makefile
+obj-m += read_write.o
+KDIR = "/home/dlh/ECAM/Driver_C/Labs/Debian/linux-4.19"
+
+all:
+	make -C $(KDIR) M=$(PWD) modules
+clean:
+	make -C $(KDIR) M=$(PWD) clean
+```
+
+You can now build and insert your module into the kernel. As soon as you do, you should see a new device in `/dev`.
+
+
 
 
 ## Make the device user-accessible
@@ -167,6 +181,33 @@ The clean way to do it is a bit more intricate.
 
 
 ## Play with the device from CLI
+You can write and read data from the device using the `echo` command.
+```
+TODO
+$ echo "Hello" > /dev/dummydevice
+$ tail -n 1 /dev/dummydevice
+```
 
 
 ## Play with the device from a C program
+We can access the device from a C program using the following functions.
+```C
+/* Open the device and store it into a file descriptor (int) */
+fd = open("/dev/dummydriver", O_RDWR);
+/* Write a string of characters to the device */
+write(fd, stringToSend, strlen(stringToSend));
+/* Read a string of characters from the device */
+read(fd, receive, BUFFER_LENGTH);
+/* Close the device */
+close(fd);
+```
+
+Don't forget that to avoid missing libraries on the embedded platform, you can build the program in a static fashion using this kind of Makefile:
+```Makefile
+CC-arm = $(CROSS_COMPILE)gcc
+
+all:
+	$(CC-arm) -static rwtodev.c -o rwtodev
+clean:
+	rm rwtodev
+```
