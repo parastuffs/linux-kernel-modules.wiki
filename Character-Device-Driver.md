@@ -14,6 +14,141 @@ Instead we will see how to gently ask the kernel for an available value and work
 
 ## Device driver
 
+First of all, we need a **file operations structure** that defines the function callbacks for various actions.
+The structure is defined in `<linux/fs.h>`.
+```C
+static struct file_operations fops = {
+	.owner = THIS_MODULE,
+	.open = driver_open,
+	.release = driver_close,
+	.read = driver_read,
+	.write = driver_write
+};
+```
+
+We need two functions to **open and close** the device. In this instance, they don't do anything particular.
+```C
+static int driver_open(struct inode *device_file, struct file *instance){
+	printk("read-write module - open was called!\n");
+	return 0;
+}
+
+static int driver_close(struct inode *device_file, struct file *instance){
+	printk("read-write module - close was called!\n");
+	return 0;
+}
+```
+
+Next we need to complete the **initialisation** function with the device proper creation. This happens in several steps.
+Bear in mind that each step can go wrong. When a step fails, anything that may have been initialised before must be undone.
+
+1. Allocate a device number with `alloc_chrdev_region()`. This is a 32-bit value where the 12 high order bits are the **major number** and the 20 low order bits are the **minor number**.
+This is undone with `unregister_chrdev()`.
+2. Create a class for the device with `class_create()`. Undone with `class_destroy()`.
+3. Create the device file itself with `device_create()`. Undone with `device_destroy()`.
+4. Initialise the device file with `cdev_init()`. the function does not return anything, so no verification needs to be done for this step.
+5. Register the device to the kernel with `cdev_add()`. Undone with `cdev_del()`.
+
+```C
+#define DRIVER_NAME "dummydriver"
+#define DRIVER_CLASS "MyModuleClass"
+
+static dev_t my_device_number;
+static struct class *my_class;
+static struct cdev my_device;
+
+static int __init ModuleInit(void) {
+	/* Allocate device number */
+	if( alloc_chrdev_region(&my_device_number, 0, 1, DRIVER_NAME) < 0) {
+		printk("Device number could not be allocated\n");
+		return -1;
+	}
+	printk("read-write: Device number major: %d, minor: %d registered\n", my_device_number>>20, my_device_number&0xfffff);
+
+	/* Create device class */
+	if ( (my_class = class_create(THIS_MODULE, DRIVER_CLASS)) == NULL) {
+		printk("Device class can't be created\n");
+		goto ClassError;
+	}
+
+	/* Create device file */
+	if (device_create(my_class, NULL, my_device_number, NULL, DRIVER_NAME) == NULL) {
+		printk("Can't create device file\n");
+		goto FileError;
+	}
+
+	/* Init device file */
+	cdev_init(&my_device, &fops);
+
+	/* Registering device to kernel */
+	if (cdev_add(&my_device, my_device_number, 1) == -1) {
+		printk("Can't register device to kernel\n");
+		goto AddError;
+	}
+
+	return 0;
+
+AddError:
+	device_destroy(my_class, my_device_number);
+
+FileError:
+	class_destroy(my_class);
+
+ClassError:
+	unregister_chrdev(my_device_number, DRIVER_NAME);
+	return -1;
+}
+```
+
+When removing the LKM from the kernel, we need to undo everything that has been created and registered in the function above.
+```C
+static void __exit ModuleExit(void) {
+	cdev_del(&my_device);
+	device_destroy(my_class, my_device_number);
+	class_destroy(my_class);
+	unregister_chrdev(my_device_number, DRIVER_NAME);
+}
+```
+
+Now we can do something with the device, i.e. **read and write** data. The function names have already been set in the file operations structure.
+```C
+static char buffer[255];
+static int buffer_pointer;
+
+/* Read callback */
+static ssize_t driver_read(struct file *File, char *user_buffer, size_t count, loff_t *offs) {
+	int to_copy, not_copied, delta;
+
+	/* Amount of data to copy */
+	to_copy = min(count, buffer_pointer);
+
+	/* Copy data to user, returns the amount of byte that weren't copied. */
+	not_copied = copy_to_user(user_buffer, buffer, to_copy);
+
+	/* Calculate delta */
+	delta = to_copy - not_copied;
+
+	return delta;
+}
+
+/* Write callback */
+static ssize_t driver_write(struct file *File, const char *user_buffer, size_t count, loff_t *offs) {
+	int to_copy, not_copied, delta;
+
+	/* Amount of data to copy */
+	to_copy = min(count, sizeof(buffer));
+
+	/* Copy data to user, returns the amount of byte that weren't copied. */
+	not_copied = copy_from_user(buffer, user_buffer, to_copy);
+	buffer_pointer = to_copy;
+
+	/* Calculate delta */
+	delta = to_copy - not_copied;
+
+	return delta;
+}
+```
+
 
 
 ## Make the device user-accessible
