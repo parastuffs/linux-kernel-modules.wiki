@@ -163,6 +163,7 @@ clean:
 
 You can now build and insert your module into the kernel. As soon as you do, you should see a new device in `/dev`.
 
+A full example is available [in the repository](https://github.com/parastuffs/linux-kernel-modules/blob/main/LKM/chrdev_read_write/read_write.c)
 
 
 
@@ -211,3 +212,5 @@ all:
 clean:
 	rm rwtodev
 ```
+
+A full example is available [in the repository](https://github.com/parastuffs/linux-kernel-modules/blob/main/LKM/chrdev_read_write/rwtodev.c)
