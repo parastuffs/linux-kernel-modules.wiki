@@ -1,7 +1,7 @@
 One of the fundamental devices we can control using a driver is a **character device**.
 By registering a device as such, we can communicate with it using basic `read` and `write` system calls.
 
-In this first introduction, we will create a dummy device that simply store what we send it (`write`) and can spit it back upon request (`read`).
+In this first introduction, we will create a dummy device that simply stores what we send it (`write`) and can spit it back upon request (`read`).
 
 ## Major and minor numbers
 Devices have a major and a minor number. The former is unique to a category of devices, the latter is unique within a device group and is handled at the discretion of the group.
@@ -111,6 +111,7 @@ static void __exit ModuleExit(void) {
 ```
 
 Now we can do something with the device, i.e. **read and write** data. The function names have already been set in the file operations structure.
+Check the documentation for [`copy_to_user`](https://archive.kernel.org/oldlinux/htmldocs/kernel-api/API---copy-to-user.html) and [`copy_from_user()`](https://manpages.org/copy_to_user/9) to understand how it works and why there are so many variables in the following snippet.
 ```C
 static char buffer[255];
 static int buffer_pointer;
