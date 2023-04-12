@@ -7,3 +7,4 @@
   * [Hello World -- Start here](https://github.com/parastuffs/linux-kernel-modules/wiki/Your-first-embedded-LKM)
   * [Character Device Driver](https://github.com/parastuffs/linux-kernel-modules/wiki/Character-Device-Driver)
   * [Control GPIOs](https://github.com/parastuffs/linux-kernel-modules/wiki/Control-GPIOs)
+  * [LCD Screen](https://github.com/parastuffs/linux-kernel-modules/wiki/LCD-Screen)
