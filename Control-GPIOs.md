@@ -129,10 +129,9 @@ debian@beaglebone:~/LKM/GPIO$ cat /sys/kernel/debug/gpio
 
 If you don't see it marked with the correct direction and state, something went wrong.
 
-We can now control it from CLI again:
+We can now control it from CLI again (don't forget to set a [udev rule](https://github.com/parastuffs/linux-kernel-modules/wiki/Character-Device-Driver#make-the-device-user-accessible)).
 ```
 debian@beaglebone:~/LKM/GPIO$ sudo insmod LKM_gpio.ko 
-debian@beaglebone:~/LKM/GPIO$ sudo chmod 666 /dev/LKM_gpio 
 debian@beaglebone:~/LKM/GPIO$ echo 1 > /dev/LKM_gpio
 debian@beaglebone:~/LKM/GPIO$ echo 0 > /dev/LKM_gpio
 ```
