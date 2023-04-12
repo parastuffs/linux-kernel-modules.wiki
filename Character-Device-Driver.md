@@ -169,8 +169,9 @@ A full example is available [in the repository](https://github.com/parastuffs/li
 
 ## Make the device user-accessible
 As the device is created from within the kernel module that requires superuser privileges to be inserted into the kernel, its access privileges are set for the `root` user:
-```
-TODO ls -l /dev/dummydevice
+```sh
+debian@beaglebone:~/$ ls -l /dev/dummydriver 
+crw------- 1 root root 239, 0 Apr  7 10:17 /dev/dummydriver
 ```
 
 The not-so-clean-but-easy way is to manually change the privileges:
@@ -178,15 +179,47 @@ The not-so-clean-but-easy way is to manually change the privileges:
 $ sudo chmod 666 /dev/dummydevice
 ```
 
-The clean way to do it is a bit more intricate.
+The clean way to do it is actually as easy but requires a few extra steps to add a **udev** rule.
+Those rules tell the kernel what privileges to set for new devices.
+They are stored in `/dev/udev/rules.d/` and their filename starts with a priority (the higher the value, the lower the priority).
+Take a look at `/etc/udev/rules.d/85-gpio-noroot.rules` for example.
+
+The fields of the rule file is set according to what the kernel knows about the device. We can find the information about our `dummydriver` device using `udevadm`:
+```sh
+debian@beaglebone:~/LKM$ udevadm info -a -p /sys/class/MyModuleClass/dummydriver 
+
+Udevadm info starts with the device specified by the devpath and then
+walks up the chain of parent devices. It prints for every device
+found, all possible attributes in the udev rules key format.
+A rule to match, can be composed by the attributes of the device
+and the attributes from one single parent device.
+
+  looking at device '/devices/virtual/MyModuleClass/dummydriver':
+    KERNEL=="dummydriver"
+    SUBSYSTEM=="MyModuleClass"
+    DRIVER==""
+```
+
+Now to create our own rules, we create a file `99-my-rw-lkm.rules`. Appart from the priority value, the rest of the name does not matter.
+Its content is must match the attributes highlighted by `udevadm` and the mode is set so that everyone can read and write on the device.
+```
+KERNEL=="dummydriver", SUBSYSTEM=="MyModuleClass", MODE="0666"
+```
+
+Add the file in `/etc/udev/rules.d/` and *voilà*. If we reload the kernel module, the permissions should now be set correctly for the user to have access to the device:
+```sh
+debian@beaglebone:~/LKM/read_write$ ls -l /dev/dummydriver 
+crw-rw-rw- 1 root root 238, 0 Apr  7 10:27 /dev/dummydriver
+```
+
 
 
 ## Play with the device from CLI
 You can write and read data from the device using the `echo` command.
-```
-TODO
-$ echo "Hello" > /dev/dummydevice
-$ tail -n 1 /dev/dummydevice
+```sh
+debian@beaglebone:~/LKM/read_write$ echo "Hello" > /dev/dummydriver 
+debian@beaglebone:~/LKM/read_write$ head -n 1 /dev/dummydriver 
+Hello
 ```
 
 
