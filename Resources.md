@@ -1,3 +1,4 @@
+- [System Reference Manual](https://cdn.sparkfun.com/datasheets/Dev/Beagle/BBB_SRM_C.pdf)
 - https://docs.beagleboard.org/latest/boards/beaglebone/black/index.html
 - https://beagleboard.org/linux
 - https://github.com/beagleboard/beaglebone-black/wiki
