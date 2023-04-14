@@ -42,3 +42,16 @@ debian@beaglebone:~$ i2cget -y 2 0x4e
 
 
 ## Writing an LKM for the sensor
+
+
+
+## Going further and challenges
+- Add a callback to write data on the device. For example, allow the user to change the configuration of the sensor.
+
+
+## Resources
+- [Kernel I2C API](https://docs.kernel.org/driver-api/i2c.html)
+- [BBB SRM](https://cdn.sparkfun.com/datasheets/Dev/Beagle/BBB_SRM_C.pdf)
+- [MCP9801 datasheet](https://ww1.microchip.com/downloads/en/devicedoc/21909d.pdf)
+- [Embedded Linux Wiki](https://elinux.org/EBC_I2C)
+- [Let's code a Linux Driver - 7: BMP280 Driver (I2C Temperature Sensor)](https://www.youtube.com/watch?v=j-zo1QOBUZg)
