@@ -3,3 +3,6 @@ If Manjaro is freezing on the splash screen when booting up, try to boot without
 
 ## I have problems with my virtual machine
 - Don't work on the live image, install it first then get to work.
+
+## My interrupt is registered, but it does not trigger.
+Try changing the GPIO used for the interrupt.
