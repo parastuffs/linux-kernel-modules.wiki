@@ -13,7 +13,7 @@ Once it's done, you should make your way towards controlling an LCD display from
 3. [Use interrupts on GPIOs](https://github.com/parastuffs/linux-kernel-modules/wiki/GPIO-Interrupt)
 4. [Write on an LCD display](https://github.com/parastuffs/linux-kernel-modules/wiki/LCD-Screen)
 
-Here are some other modules and features you should test:
+Here are some other modules and features you should explore:
 - [Communicating with an I2C sensor](https://github.com/parastuffs/linux-kernel-modules/wiki/I2C-Temperature-Sensor)
 - 
 
