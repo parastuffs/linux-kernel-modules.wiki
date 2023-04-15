@@ -10,4 +10,13 @@ Through these pages, you should learn how to build your own linux kernel module 
 Once it's done, you should make your way towards controlling an LCD display from a kernel module by completing the following steps:
 1. [Build a character device driver](https://github.com/parastuffs/linux-kernel-modules/wiki/Character-Device-Driver)
 2. [Control GPIOs](https://github.com/parastuffs/linux-kernel-modules/wiki/Control-GPIOs)
-3. [Write on an LCD display](https://github.com/parastuffs/linux-kernel-modules/wiki/LCD-Screen)
+3. [Use interrupts on GPIOs](https://github.com/parastuffs/linux-kernel-modules/wiki/GPIO-Interrupt)
+4. [Write on an LCD display](https://github.com/parastuffs/linux-kernel-modules/wiki/LCD-Screen)
+
+Here are some other modules and features you should test:
+- [Communicating with an I2C sensor](https://github.com/parastuffs/linux-kernel-modules/wiki/I2C-Temperature-Sensor)
+- 
+
+If you are stuck somewhere, check the [troubleshooting page](https://github.com/parastuffs/linux-kernel-modules/wiki/Troubleshooting).
+You can find [more resources here](https://github.com/parastuffs/linux-kernel-modules/wiki/Resources).
+You can **suggest updates and new topics** by submitting an [issue](https://github.com/parastuffs/linux-kernel-modules/issues).
