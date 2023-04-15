@@ -35,3 +35,9 @@ The `expires` argument is in *jiffies*, i.e. the number of ticks since the syste
 - `nsecs_to_jiffies(u64 n)` Note that the [documentation](https://elixir.bootlin.com/linux/v4.19.94/source/kernel/time/time.c#L816) states that this function "*is designed for scheduler, not for use in device drivers to calculate timeout value.*"
 
 Once the `mod_timer()` function has been called, the timer starts and calls its callback function at the end of its period.
+
+
+## Resources
+- [`<linux/timer.h`](https://elixir.bootlin.com/linux/v4.19.94/source/include/linux/timer.h)
+- [`<linux/jiffies.h`](https://elixir.bootlin.com/linux/v4.19.94/source/include/linux/jiffies.h)
+- [Let's code a Linux Driver - 8: Timer in a Linux Kernel Module](https://www.youtube.com/watch?v=3JTfweWGjBg)
