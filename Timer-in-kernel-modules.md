@@ -34,6 +34,9 @@ The `expires` argument is in *jiffies*, i.e. the number of ticks since the syste
 - `usecs_to_jiffies(const unsigned int u)`
 - `nsecs_to_jiffies(u64 n)` Note that the [documentation](https://elixir.bootlin.com/linux/v4.19.94/source/kernel/time/time.c#L816) states that this function "*is designed for scheduler, not for use in device drivers to calculate timeout value.*"
 
+`jiffies` itself is a global variable that holds the current tick count.
+For example, `jiffies+usecs_to_jiffies(1)` would be 1 µs from now.
+
 Once the `mod_timer()` function has been called, the timer starts and calls its callback function at the end of its period.
 
 
