@@ -15,7 +15,7 @@ Once it's done, you should make your way towards controlling an LCD display from
 
 Here are some other modules and features you should explore:
 - [Communicating with an I2C sensor](https://github.com/parastuffs/linux-kernel-modules/wiki/I2C-Temperature-Sensor)
-- 
+- [Timer](https://github.com/parastuffs/linux-kernel-modules/wiki/Timer-in-kernel-modules)
 
 If you are stuck somewhere, check the [troubleshooting page](https://github.com/parastuffs/linux-kernel-modules/wiki/Troubleshooting).
 You can find [more resources here](https://github.com/parastuffs/linux-kernel-modules/wiki/Resources).
