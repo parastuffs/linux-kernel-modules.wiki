@@ -45,6 +45,10 @@ debian@beaglebone:~$ i2cget -y 2 0x4e
 
 
 
+
+A code example can be found [in the repository](https://github.com/parastuffs/linux-kernel-modules/blob/main/LKM/i2c_MCP9801/i2c_MCP9801.c).
+
+
 ## Going further and challenges
 - Add a callback to write data on the device. For example, allow the user to change the configuration of the sensor.
 
