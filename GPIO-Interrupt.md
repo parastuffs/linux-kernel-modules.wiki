@@ -103,6 +103,10 @@ Now, every time you press the button, the LED should turn on or off.
 A full code example is available [in the repository](https://github.com/parastuffs/linux-kernel-modules/blob/main/LKM/GPIO_irq/LKM_gpio_irq.c).
 
 
+## Going further and challenges
+- Implement a [timer](https://github.com/parastuffs/linux-kernel-modules/wiki/Timer-in-kernel-modules) to control how long the LED will stay on after the button press.
+- Wire up a second button to a GPIO. Press the first button in a known pattern (e.g. Morse code), then press the second button once. Upon pressing the second button, the LED should reproduce the same pattern as you input on the first button.
+
 
 ## Resources
 - [linux/gpio.h on kernel 4.19.94](https://elixir.bootlin.com/linux/v4.19.94/source/include/linux/gpio.h)
