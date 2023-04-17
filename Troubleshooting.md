@@ -6,3 +6,7 @@ If Manjaro is freezing on the splash screen when booting up, try to boot without
 
 ## My interrupt is registered, but it does not trigger.
 Try changing the GPIO used for the interrupt.
+
+## The compilation fails
+- Check the path to your compiler.
+- Check if the following programs are installed: `bison`, `flex`, `libssl-dev`.
