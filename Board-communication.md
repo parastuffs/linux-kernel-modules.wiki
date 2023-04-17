@@ -33,7 +33,7 @@ Pay attention to the first few lines of the `picocom` output when you establish 
 
 
 ## SSH connection
-If you installed a pre-built Linux image or configured one correctly, the OS should create a network interface using the USB connection between the board and your computer.
+If you installed a pre-built Linux image or configured one correctly, the OS should create a network interface using the USB connection between the board and your computer. If you are working within VirtualBox, don't forget to activate the USB interface like in [this screenshot](https://raw.githubusercontent.com/wiki/parastuffs/linux-kernel-modules/images/VM-FTDI.png).
 
 There are a few methods to discover the IP of the board.
 
