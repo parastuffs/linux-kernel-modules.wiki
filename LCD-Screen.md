@@ -27,27 +27,42 @@ It should be something like the following:
 
 **Check if your LCD board already has a resistor in series with the backlight anode. If not, add one yourself!**
 
-On the BBB side, there are a lot of possibilities, as illustrated on the [pinout of the board](https://github.com/parastuffs/linux-kernel-modules/wiki/Control-GPIOs).
+On the BBB side, there *seems* to be a lot of possibilities, as illustrated on the [pinout of the board](https://github.com/parastuffs/linux-kernel-modules/wiki/Control-GPIOs).
+However, some GPIOs are already in use by other parts of the kernel!
+We can find out which are free by checking their listing:
+```sh
+$ cat /sys/kernel/debug/gpio
+```
+The output displays the available pins by showing their physical number, e.g. `P9_30`.
+
+On `P8`, the following pins are available:
+
+| GPIO|22|23|26|27|44|45|46|47|61|65|66|67|68|69|
+| --  |--|--|--|--|--|--|--|--|--|--|--|--|--|--|
+|`P8_`|19|13|14|17|12|11|16|15|26|18|07|08|10|09|
+
+
+
 For the code examples of this page, we will use the following connections:
 
 | LCD | BBB |
 | --- | --- |
-| 1 | P9/1 (DGND) |
-| 2 | P9/7 (SYS_5V) |
+| 1 | P9_1 (DGND) |
+| 2 | P9_7 (SYS_5V) |
 | 3 | Potentiometer on a breadboard |
-| 4 | P8/24 (GPIO_33) |
-| 5 | P8/21 (GPIO_62) |
-| 6 | P8/20 (GPIO_63) |
-| 7 | P8/17 (GPIO_27) |
-| 8 | P8/16 (GPIO_46) |
-| 9 | P8/13 (GPIO_23) |
-| 10 | P8/12 (GPIO_44) |
-| 11 | P8/9 (GPIO_69) |
-| 12 | P8/8 (GPIO_67) |
-| 13 | P8/5 (GPIO_34) |
-| 14 | P8/4 (GPIO_39) |
-| 15 | P9/7 (SYS_5V) |
-| 16 | P9/1 (DGND) |
+| 4 | P8_17 (GPIO_27) |
+| 5 | P8_18 (GPIO_65) |
+| 6 | P8_15 (GPIO_47) |
+| 7 | P8_16 (GPIO_46) |
+| 8 | P8_13 (GPIO_23) |
+| 9 | P8_14 (GPIO_26) |
+| 10 | P8_11 (GPIO_45) |
+| 11 | P8_12 (GPIO_44) |
+| 12 | P8_09 (GPIO_69) |
+| 13 | P8_10 (GPIO_68) |
+| 14 | P8_07 (GPIO_66) |
+| 15 | P9_7 (SYS_5V) |
+| 16 | P9_1 (DGND) |
 
 
 ## Write the LKM
