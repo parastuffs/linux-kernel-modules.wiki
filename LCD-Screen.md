@@ -69,17 +69,17 @@ For the code examples of this page, we will use the following connections:
 Starting from the [GPIO LKM](https://github.com/parastuffs/linux-kernel-modules/wiki/Control-GPIOs), we first need to define a bunch of GPIOs for the LCD.
 ```C
 unsigned char gpios[] = {
-	33, /* Register Select */
-	62, /* R/W */
-	63, /* Enable */
-	27, /* D0 */
-	46, /* D1 */
-	23, /* D2 */
-	44, /* D3 */
-	69, /* D4 */
-	67, /* D5 */
-	34, /* D6 */
-	39 /* D7 */
+	27, /* Register Select */
+	65, /* R/W */
+	47, /* Enable */
+	46, /* D0 */
+	23, /* D1 */
+	26, /* D2 */
+	45, /* D3 */
+	44, /* D4 */
+	69, /* D5 */
+	68, /* D6 */
+	66 /* D7 */
 };
 ```
 
