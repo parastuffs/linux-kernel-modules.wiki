@@ -19,6 +19,7 @@ Here are some other modules and features you should explore:
 - [Timer](https://github.com/parastuffs/linux-kernel-modules/wiki/Timer-in-kernel-modules)
 - Communicating with an SPI flash memory
 - Using `ioctl` commands instead or read/write syscalls
+- Ensure concurrent access to your character device using locks
 
 If you are stuck somewhere, check the [troubleshooting page](https://github.com/parastuffs/linux-kernel-modules/wiki/Troubleshooting).
 You can find [more resources here](https://github.com/parastuffs/linux-kernel-modules/wiki/Resources).
