@@ -11,5 +11,12 @@ Try changing the GPIO used for the interrupt.
 - Check the path to your compiler.
 - Check if the following programs are installed: `bison`, `flex`, `libssl-dev`.
 
+## Compilation tells me about `implicit declaration`
+You did not include some libraries.
+- `<linux/module.h>` always
+- `<linux/uaccess.h>` for `copy_from_user` and `copy_to_user`
+- `<linux/fs.h>` for file_operations
+- `<linux/cdev.h>` for character device handling
+
 ## I'm pretty sure my LKM is fine, but I can't insert it into the kernel
 Try to reboot the board.
