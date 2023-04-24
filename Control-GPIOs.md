@@ -8,6 +8,8 @@ Check the GPIO pinout of the board and choose a couple of pins to connect an LED
 For the following example, I chose GPIO 49 (pin 23 on P9) for the LED and pin 117 (pin 25 on P9) for the button.
 Don't forget a pull-down resistor on the button and a current-limiting resistor for the LED.
 
+If you want to get 5V from the BBB, use `SYS_5V`, *not* `VDD_5V`.
+
 
 ## Control the LED from the CLI
 GPIOs are readily available from the CLI.
