@@ -10,3 +10,6 @@ Try changing the GPIO used for the interrupt.
 ## The compilation fails
 - Check the path to your compiler.
 - Check if the following programs are installed: `bison`, `flex`, `libssl-dev`.
+
+## I'm pretty sure my LKM is fine, but I can't insert it into the kernel
+Try to reboot the board.
