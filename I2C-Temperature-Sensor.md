@@ -98,6 +98,72 @@ debian@beaglebone:~$ i2cget -y 2 0x4e
 
 
 ## Writing an LKM for the sensor
+Our driver module will make use of a character device, so you can start from the [basic LKM on this wiki](https://github.com/parastuffs/linux-kernel-modules/wiki/Character-Device-Driver).
+
+First of all, we need to include `<linux/i2c>` to have access to te relevant structures and functions.
+
+We then need a bunch of definitions for the bus and device:
+```c
+#define I2C_BUS_AVAILABLE 2         /* i2c bus used */
+#define SLAVE_DEVICE_NAME "MCP9801" /* Name of the device, arbitrary */
+#define MCP9801_SLAVE_ADDRESS 0x4E  /* Address of the device */
+```
+
+An i2c device requires a few global structures:
+```c
+static struct i2c_adapter * mcp9801_i2c_adapter = NULL;
+static struct i2c_client * mcp9801_i2c_client = NULL;
+
+static const struct i2c_device_id mcp_id[] = {
+	{ SLAVE_DEVICE_NAME, 0 }, 
+	{ }
+};
+
+static struct i2c_driver mcp_driver = {
+	.driver = {
+		.name = SLAVE_DEVICE_NAME,
+		.owner = THIS_MODULE
+	}
+};
+
+static struct i2c_board_info mcp_i2c_board_info = {
+	I2C_BOARD_INFO(SLAVE_DEVICE_NAME, MCP9801_SLAVE_ADDRESS)
+};
+```
+
+In the `__init` function, after the creation of the character device, we need to
+1. Create an adapter with `i2c_get_adapter()`
+2. Create a new device with `i2c_new_device()`
+3. Add a driver for the device with `i2c_add_driver()`
+4. Make the adapter available with `i2c_put_adapter()`
+
+Written properly, it would look like this:
+```c
+mcp9801_i2c_adapter = i2c_get_adapter(I2C_BUS_AVAILABLE);
+if(mcp9801_i2c_adapter != NULL) {
+	mcp9801_i2c_client = i2c_new_device(mcp9801_i2c_adapter, &mcp_i2c_board_info);
+	if(mcp9801_i2c_client != NULL) {
+		if(i2c_add_driver(&mcp_driver) == -1) {
+			printk("Can't add MCP driver\n");
+			goto i2cError;
+		}
+	}
+	i2c_put_adapter(mcp9801_i2c_adapter);
+}
+printk("MCP9801 driver added!\n");
+```
+
+The [kernel documentation](https://docs.kernel.org/driver-api/i2c.html) describes a bunch of functions that will help you read and write data on the device. You don't actually need to send the start/stop signals by hand if you can avoid to do so.
+
+Let us first update the configuration to change the resolution to 12 bits. Check the [documentatio](https://docs.kernel.org/driver-api/i2c.html#c.i2c_smbus_write_byte_data) to better understand the functions parameters.
+```c
+if(i2c_smbus_write_byte_data(mcp9801_i2c_client, 0x1, 0x60) < 0) {
+	printk("Failed to change config\n");
+}
+```
+
+
+
 
 
 
