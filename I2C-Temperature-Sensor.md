@@ -1,10 +1,48 @@
 This module is for a `MCP9801` temperature sensor from Microchip. Keep the [documentation](https://ww1.microchip.com/downloads/en/devicedoc/21909d.pdf) at hand, you will need it to understand how it works.
 
 ## Understanding the `MCP9801`
+```
+The device is chipped in an 8-pin package:
+        ------
+SDA   --|*   |-- VDD
+SCLK  --|    |-- A0
+ALERT --|    |-- A1
+GND   --|____|-- A2
+```
+
+The sensor can give you the temperature on the I²C bus and trigger an alert (on the eponymous pin) if a particular temperature is reached.
+
+The device has several registers that we can access using an 8-bit register pointer.
+
+- `0x00` is a read-only register `TA` and holds the current temperature value
+- `0x01` is the configuration register `CONFIG`
+- `0x02` is the temperature hysteresis configuration
+- `0x03` is the temperature limit setting register
+
+`TA` is a two-bytes register with the high order bits holding the positive value of the temperature, the low order 8 bits its decimals, depending on the ADC resolution.
+
+- MSB: `<Sign 2⁶°C 2⁵ 2⁴ 2³ 2² 2¹ 2⁰>`
+- LSB: `<2⁻¹ 2⁻² 2⁻³ 2⁻⁴ 0 0 0 0>`
+
+`CONFIG` is an 8-bit register with each field reserved for a specific purpose:
+
+- [7] (MSB) One shot, 0 (default) or 1: do a single conversion while in shutdown mode.
+- [6:5] Resolution, 00 for 9-bit (default, 0.5°C), 01 for 10-bit (0.25°C), 10 for 11-bit (0.125°C) and 11 for 12-bit (0.0625°C).
+- [4:3] Fault queue size for ALERT.
+- [2] ALRET priority
+
+The device address is defined on 8 bits: `y1001xxx`.
+
+- `y` is `0` for a write operation and `1` for a read.
+- `1001` is a constant that cannot be changed.
+- `xxx` is the device bits set by `A2 A1 A0` by tying them either high (VDD) or low (GND).
+
+
 
 
 
 ## Wiring up the sensor
+**Check in the documentation if `SDA` and `SCLK` need pull-up resistors.**
 
 
 
