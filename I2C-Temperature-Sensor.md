@@ -95,6 +95,13 @@ debian@beaglebone:~$ i2cget -y 2 0x4e
 ```
 `0x1b` is 27 in hexadecimal.
 
+You can get both bytes at once using the appropriate arguments:
+```sh
+debian@beaglebone:~/LKM/i2c_MCP9801$ i2cget -y 2 0x4e 0x00 w
+0x8019
+```
+Which sends the result in little-endian and should be read as 25.5°C
+
 
 
 ## Writing an LKM for the sensor
@@ -160,6 +167,17 @@ Let us first update the configuration to change the resolution to 12 bits. Check
 if(i2c_smbus_write_byte_data(mcp9801_i2c_client, 0x1, 0x60) < 0) {
 	printk("Failed to change config\n");
 }
+```
+
+To actually get data, we can use the following functions:
+```c
+/* Get 8 bits of data */
+printk("Temp (byte_data): %d\n", i2c_smbus_read_byte_data(mcp9801_i2c_client, 0x0));
+/* Get 16 bits of data at once */
+printk("Temp (word_data): %d\n", i2c_smbus_read_word_data(mcp9801_i2c_client, 0x0));
+/* Get two bytes of data and put them in buffer */
+u8 buffer[2] = {42,42};
+i2c_smbus_read_i2c_block_data_or_emulated(mcp9801_i2c_client, 0x0, 2, buffer);
 ```
 
 
