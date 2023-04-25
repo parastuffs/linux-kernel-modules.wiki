@@ -129,6 +129,7 @@ A crude example is [available in the repository](https://github.com/parastuffs/l
 ## Going further and challenges
 - Use the `read` and `write` callbacks to properly use the EEPROM.
 - Receive the `ACK` signal from the client to know it's safe to read data again.
+- Make use of the `WP` pin to protect the memory.
 
 ## Resources
 - [24LC256 datasheet](https://ww1.microchip.com/downloads/en/devicedoc/21203r.pdf)
