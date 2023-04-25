@@ -10,3 +10,4 @@
   * [GPIO Interrupt](https://github.com/parastuffs/linux-kernel-modules/wiki/GPIO-Interrupt)
   * [LCD Screen](https://github.com/parastuffs/linux-kernel-modules/wiki/LCD-Screen)
   * [I2C sensor](https://github.com/parastuffs/linux-kernel-modules/wiki/I2C-Temperature-Sensor)
+  * [I2C EEPROM](https://github.com/parastuffs/linux-kernel-modules/wiki/I2C-EEPROM)
