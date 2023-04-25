@@ -29,7 +29,9 @@ The device has several registers that we can access using an 8-bit register poin
 - [7] (MSB) One shot, 0 (default) or 1: do a single conversion while in shutdown mode.
 - [6:5] Resolution, 00 for 9-bit (default, 0.5°C), 01 for 10-bit (0.25°C), 10 for 11-bit (0.125°C) and 11 for 12-bit (0.0625°C).
 - [4:3] Fault queue size for ALERT.
-- [2] ALRET priority
+- [2] ALERT polarity.
+- [1] Comparison (0, default) or interrupt mode (1).
+- [0] Shutdown mode.
 
 The device address is defined on 8 bits: `y1001xxx`.
 
@@ -39,15 +41,17 @@ The device address is defined on 8 bits: `y1001xxx`.
 
 
 
-
-
 ## Wiring up the sensor
 **Check in the documentation if `SDA` and `SCLK` need pull-up resistors.**
+1. Choose an address for your sensor by tying `A*` to VDD or GND. If you want to use several sensors on the same bus, those addresses need to be different.
+2. Check the board [documentation](https://cdn.sparkfun.com/datasheets/Dev/Beagle/BBB_SRM_C.pdf) to know which GPIOs are the I²C bus. For example, the second bus has `SCLK` on `P9_19` and `SDA` on `P9_20`.
+3. Connect VDD to the BBB 5V power supply `SYS_5V` and GND.
+4. Connect the ALERT pin on a GPIO if you intend to use it.
 
 
 
 ## Talking with the sensor from CLI
-
+First check the i2c buses availabe:
 ```sh
 debian@beaglebone:~$ dmesg | grep i2c
 [    0.276502] omap_i2c 4802a000.i2c: bus 1 rev0.11 at 100 kHz
@@ -55,12 +59,14 @@ debian@beaglebone:~$ dmesg | grep i2c
 [    1.261980] i2c /dev entries driver
 [    1.567326] input: tps65217_pwr_but as /devices/platform/ocp/44e0b000.i2c/i2c-0/0-0024/tps65217-pwrbutton/input/input0
 [    1.569461] omap_i2c 44e0b000.i2c: bus 0 rev0.11 at 400 kHz
-
 debian@beaglebone:~$ i2cdetect -l
 i2c-1   i2c             OMAP I2C adapter                        I2C adapter
 i2c-2   i2c             OMAP I2C adapter                        I2C adapter
 i2c-0   i2c             OMAP I2C adapter                        I2C adapter
+```
 
+If you followed the guide up to this point, you should be using `bus 2`. Check if the device if correctly wired up:
+```sh
 debian@beaglebone:~$ i2cdetect -y -r 2
      0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
 00:          -- -- -- -- -- -- -- -- -- -- -- -- -- 
@@ -71,11 +77,23 @@ debian@beaglebone:~$ i2cdetect -y -r 2
 50: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
 60: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
 70: -- -- -- -- -- -- -- -- 
+```
+My device has the `A*` pins configured as `110`, hence the `0b01001110 = 0x4e`.
+
+We can use `i2cget` to read bytes from the device and get its temperature.
+Since the temperature is stored on two bytes, the following call only returns the first one, which is storing the integer part:
+```sh
 debian@beaglebone:~$ i2cget -y 2 0x4e
 0x17
+```
+`0x17` is 23 in hexadecimal.
+
+After heating the sensor up a little bit:
+```
 debian@beaglebone:~$ i2cget -y 2 0x4e
 0x1b
 ```
+`0x1b` is 27 in hexadecimal.
 
 
 
@@ -89,6 +107,7 @@ A code example can be found [in the repository](https://github.com/parastuffs/li
 
 ## Going further and challenges
 - Add a callback to write data on the device. For example, allow the user to change the configuration of the sensor.
+- Use the ALERT pin to trigger an interruption on a GPIO and light an LED on another GPIO.
 
 
 ## Resources
@@ -96,4 +115,5 @@ A code example can be found [in the repository](https://github.com/parastuffs/li
 - [BBB SRM](https://cdn.sparkfun.com/datasheets/Dev/Beagle/BBB_SRM_C.pdf)
 - [MCP9801 datasheet](https://ww1.microchip.com/downloads/en/devicedoc/21909d.pdf)
 - [Embedded Linux Wiki](https://elinux.org/EBC_I2C)
+- [List of I2C device addresses](https://i2cdevices.org/addresses)
 - [Let's code a Linux Driver - 7: BMP280 Driver (I2C Temperature Sensor)](https://www.youtube.com/watch?v=j-zo1QOBUZg)
