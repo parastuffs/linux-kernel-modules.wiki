@@ -160,6 +160,13 @@ if(mcp9801_i2c_adapter != NULL) {
 printk("MCP9801 driver added!\n");
 ```
 
+As usual, when removing the module from the kernel, we need to clean up:
+```c
+i2c_unregister_device(mcp9801_i2c_client);
+i2c_del_driver(&mcp_driver);
+```
+
+
 The [kernel documentation](https://docs.kernel.org/driver-api/i2c.html) describes a bunch of functions that will help you read and write data on the device. You don't actually need to send the start/stop signals by hand if you can avoid to do so.
 
 Let us first update the configuration to change the resolution to 12 bits. Check the [documentatio](https://docs.kernel.org/driver-api/i2c.html#c.i2c_smbus_write_byte_data) to better understand the functions parameters.
