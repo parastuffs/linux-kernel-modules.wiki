@@ -19,7 +19,8 @@ You did not include some libraries.
 - `<linux/cdev.h>` for character device handling
 
 ## I'm pretty sure my LKM is fine, but I can't insert it into the kernel
-Try to reboot the board.
+- Try rebooting the board.
+- Check that you compiled it for the correct kernel version. `$ uname -r` and `$ modinfo myLKM.ko` should return the same kernel version.
 
 ## Putting my process to sleep with `wait_interruptible()` crashes my kernel
 - Check that the process is not holding a lock when put to sleep. You can't do that and the kernel thus crashes.
