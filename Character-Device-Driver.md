@@ -113,6 +113,8 @@ static void __exit ModuleExit(void) {
 Now we can do something with the device, i.e. **read and write** data. The function names have already been set in the file operations structure.
 Check the documentation for [`copy_to_user`](https://archive.kernel.org/oldlinux/htmldocs/kernel-api/API---copy-to-user.html) and [`copy_from_user()`](https://manpages.org/copy_to_user/9) to understand how it works and why there are so many variables in the following snippet.
 ```C
+#include <linux/uaccess.h>
+
 static char buffer[255];
 static int buffer_pointer;
 
