@@ -10,6 +10,7 @@ Try changing the GPIO used for the interrupt.
 ## The compilation fails
 - Check the path to your compiler.
 - Check if the following programs are installed: `bison`, `flex`, `libssl-dev`.
+- Check that `arm-none-linux-gnueabihf-gcc` is still in your path. Remember that the `export` command is forgotten when you close or change terminal.
 
 ## Compilation tells me about `implicit declaration`
 You did not include some libraries.
