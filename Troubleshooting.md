@@ -20,3 +20,6 @@ You did not include some libraries.
 
 ## I'm pretty sure my LKM is fine, but I can't insert it into the kernel
 Try to reboot the board.
+
+## Putting my process to sleep with `wait_interruptible()` crashes my kernel
+- Check that the process is not holding a lock when put to sleep. You can't do that and the kernel thus crashes.
