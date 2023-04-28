@@ -25,3 +25,7 @@ You did not include some libraries.
 
 ## Putting my process to sleep with `wait_interruptible()` crashes my kernel
 - Check that the process is not holding a lock when put to sleep. You can't do that and the kernel thus crashes.
+
+## My BBB seems to not boot on the Linux I flashed on my SD card
+The BBB has internal memory on which you might already have another Linux installed.
+You can force your board to boot on the SD card by pressing the `S2` button and resetting the board while keeping the button pressed.
