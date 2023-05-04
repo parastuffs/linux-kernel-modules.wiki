@@ -17,7 +17,7 @@ Here are some other modules and features you should explore:
 - [Communicating with an I2C sensor](https://github.com/parastuffs/linux-kernel-modules/wiki/I2C-Temperature-Sensor)
 - [Read and write data on an I2C EEPROM](https://github.com/parastuffs/linux-kernel-modules/wiki/I2C-EEPROM)
 - [Timer](https://github.com/parastuffs/linux-kernel-modules/wiki/Timer-in-kernel-modules)
-- ~Communicating with an SPI flash memory~ → Coming next year
+- ~Communicating with an SPI flash memory~ (Coming next year)
 - Using `ioctl` commands instead or read/write syscalls
 - Ensure concurrent access to your character device using locks
 
