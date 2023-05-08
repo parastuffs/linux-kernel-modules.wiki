@@ -29,3 +29,7 @@ You did not include some libraries.
 ## My BBB seems to not boot on the Linux I flashed on my SD card
 The BBB has internal memory on which you might already have another Linux installed.
 You can force your board to boot on the SD card by pressing the `S2` button and resetting the board while keeping the button pressed.
+
+## When using `cat` to read my eeprom device, the output never stops
+`cat` is issuing `read()` calls to your device until it reads an end-of-file (EOF) special character.
+Instead of using cat, use `head`: `$ head -n 1 /dev/mydevice`.
