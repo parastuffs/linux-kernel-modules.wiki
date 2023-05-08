@@ -20,6 +20,7 @@ Here are some other modules and features you should explore:
 - ~Communicating with an SPI flash memory~ (Coming next year)
 - Using `ioctl` commands instead or read/write syscalls
 - Ensure concurrent access to your character device using locks
+- Using a [cryptographic co-processor](https://github.com/parastuffs/linux-kernel-modules/wiki/I2C-Crypto-Core)
 
 If you are stuck somewhere, check the [troubleshooting page](https://github.com/parastuffs/linux-kernel-modules/wiki/Troubleshooting).
 You can find [more resources here](https://github.com/parastuffs/linux-kernel-modules/wiki/Resources).
