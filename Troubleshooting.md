@@ -31,5 +31,6 @@ The BBB has internal memory on which you might already have another Linux instal
 You can force your board to boot on the SD card by pressing the `S2` button and resetting the board while keeping the button pressed.
 
 ## When using `cat` to read my eeprom device, the output never stops
-`cat` is issuing `read()` calls to your device until it reads an end-of-file (EOF) special character.
+`cat` is issuing `read()` calls to your device until it reads an end-of-file (EOF). This happens when the `read()` function returns `0`. While we return a value larger than zero, `cat` keeps on calling `read()`, hence the infinite output.
+
 Instead of using cat, use `head`: `$ head -n 1 /dev/mydevice`.
