@@ -107,6 +107,7 @@ void lcd_send_byte(uint8_t data) {
 		/* Data pins start at index 3 of gpios[] */
 		/* We send one bit of the byte to each pin. */
 		gpio_set_value(gpios[3+i], ( data & (1<<i) ) >> i);
+        }
 	/* Latch the screen */
 	lcd_enable();
 	msleep(5);
