@@ -5,7 +5,7 @@ In order to communicate with GPIOs, we can build a character device to which we 
 Check the GPIO pinout of the board and choose a couple of pins to connect an LED and a button.
 [[/images/cape-headers-digital.png|BBB GPIOs map]]
 
-For the following example, I chose GPIO 49 (pin 23 on P9) for the LED and pin 117 (pin 25 on P9) for the button.
+For the following example, I chose GPIO 49 (pin 23 on P9) for the LED and pin 115 (pin 27 on P9) for the button.
 Don't forget a pull-down resistor on the button and a current-limiting resistor for the LED.
 
 If you want to get 5V from the BBB, use `SYS_5V`, *not* `VDD_5V`.
@@ -39,7 +39,7 @@ We will engineer the LKM code around a basic character device (go build one if y
 
 We start by defining some macros for the GPIOs.
 ```C
-#define GPIO_BUTTON 117
+#define GPIO_BUTTON 115
 #define GPIO_LED 49
 ```
 
