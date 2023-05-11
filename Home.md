@@ -25,3 +25,6 @@ Here are some other modules and features you should explore:
 If you are stuck somewhere, check the [troubleshooting page](https://github.com/parastuffs/linux-kernel-modules/wiki/Troubleshooting).
 You can find [more resources here](https://github.com/parastuffs/linux-kernel-modules/wiki/Resources).
 You can **suggest updates and new topics** by submitting an [issue](https://github.com/parastuffs/linux-kernel-modules/issues).
+
+## Open questions and paths to investigate
+- Can we create a `screen` session that would directly connect to the LCD display and allow us to send it data?
