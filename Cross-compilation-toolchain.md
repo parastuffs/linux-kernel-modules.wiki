@@ -19,10 +19,10 @@ The [naming convention](https://wiki-archive.linaro.org/WorkingGroups/ToolChain/
 Extract the content of the archive in a new directory and add it to your `PATH` environment variable (check how to make it permanent for your distribution, otherwise you will need to export it in every new terminal).
 ```
 $ wget https://developer.arm.com/-/media/Files/downloads/gnu/13.2.rel1/binrel/arm-gnu-toolchain-13.2.rel1-x86_64-arm-none-linux-gnueabihf.tar.xz
-$ sudo mkdir -p /opt/arm-gnu-toolchain-12.2.rel1-x86_64-arm-none-linux-gnueabihf
-$ sudo chown $LOGNAME:$LOGNAME /opt/arm-gnu-toolchain-12.2.rel1-x86_64-arm-none-linux-gnueabihf
-$ tar -xf arm-gnu-toolchain-12.2.rel1-x86_64-arm-none-linux-gnueabihf.tar.xz -C /opt/arm-gnu-toolchain-12.2.rel1-x86_64-arm-none-linux-gnueabihf
-$ export PATH=/opt/arm-gnu-toolchain-12.2.rel1-x86_64-arm-none-linux-gnueabihf/arm-gnu-toolchain-12.2.rel1-x86_64-arm-none-linux-gnueabihf/bin:$PATH
+$ sudo mkdir -p /opt/arm-gnu-toolchain-13.2.rel1-x86_64-arm-none-linux-gnueabihf
+$ sudo chown $LOGNAME:$LOGNAME /opt/arm-gnu-toolchain-13.2.rel1-x86_64-arm-none-linux-gnueabihf
+$ tar -xf arm-gnu-toolchain-13.2.rel1-x86_64-arm-none-linux-gnueabihf.tar.xz -C /opt/arm-gnu-toolchain-13.2.rel1-x86_64-arm-none-linux-gnueabihf
+$ export PATH=/opt/arm-gnu-toolchain-13.2.rel1-x86_64-arm-none-linux-gnueabihf/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-linux-gnueabihf/bin/:$PATH
 $ arm-none-linux-gnueabihf-gcc -v
 ```
 The last command should help you make sure the process worked.
@@ -44,10 +44,10 @@ Now to compile a Linux kernel, we need a configuration. It tells us which kernel
 Luckily, it can be retrieved from a running system.
 From the board:
 ```
-debian@beaglbone:~$ mkdir ~/LKM
-debian@beaglbone:~$ cd ~/LKM
-debian@beaglbone:~$ sudo modprobe configs
-debian@beaglbone:~$ zcat /proc/config.gz > .config
+debian@bbb:~$ mkdir ~/LKM
+debian@bbb:~$ cd ~/LKM
+debian@bbb:~$ sudo modprobe configs
+debian@bbb:~$ zcat /proc/config.gz > .config
 ```
 
 Then from your computer, navigate to the folder where you extracted the Linux source tree and fetch the file (see [how to do it](https://github.com/parastuffs/linux-kernel-modules/wiki/Board-communication#send-and-receive-files)):
