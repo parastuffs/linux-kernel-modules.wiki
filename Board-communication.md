@@ -37,7 +37,7 @@ If you installed a pre-built Linux image or configured one correctly, the OS sho
 
 There are a few methods to discover the IP of the board.
 
-1. From a debug console running through UART, we can see the IP assigned to the USB network connection.
+1. From a debug console running through UART, we can see the IP assigned to the USB network connection. In a terminal:
 ```
 $ ip a
 [...]
