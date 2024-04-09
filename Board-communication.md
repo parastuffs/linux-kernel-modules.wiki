@@ -26,7 +26,7 @@ We can establish a serial connection with the board like so:
 $ picocom -b 115200 /dev/ttyUSB0
 ```
 Press the reset button next to the USB port on the board to witness the full booting procedure.
-You should then be welcomed with a login prompt with  default login:password `debian:temppwd` if you installed the [pre-built image](picocom -b 115200 /dev/ttyUSB0).
+You should then be welcomed with a login prompt with  default login:password `debian:temppwd` if you installed the [pre-built image](https://raw.githubusercontent.com/wiki/parastuffs/linux-kernel-modules/images/VM-FTDI.png).
 
 Pay attention to the first few lines of the `picocom` output when you establish a connection, it's actually telling you how to properly leave the session!
 
