@@ -30,6 +30,7 @@ You should then be welcomed with a login prompt with  default login:password `de
 
 Pay attention to the first few lines of the `picocom` output when you establish a connection, it's actually telling you how to properly leave the session!
 
+Note: A good alternative is `minicom`, a bit more user-friendly.
 
 
 ## SSH connection
