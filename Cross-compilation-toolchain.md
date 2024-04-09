@@ -10,7 +10,7 @@ Install the relevant development package for your local Linux distribution: `bui
 ## Install the right cross-compilation toolchain
 The BBB is rocking a an [AM3358 Sitara processor from Texas Instruments](https://www.ti.com/product/AM3358), based on an Arm Cortex-A8.
 As such, we can fetch the GNU toolchain directly [from Arm](https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads).
-In particular, we will use the [arm-none-linux-gnueabihf version 12.2.rel1](https://developer.arm.com/-/media/Files/downloads/gnu/12.2.rel1/binrel/arm-gnu-toolchain-12.2.rel1-x86_64-arm-none-linux-gnueabihf.tar.xz?rev=9929cb6c0e8948f0ba1a621167fcd56d&hash=1259035C716B41C675DCA7D76913684B5AD8C239).
+In particular, we will use the [arm-none-linux-gnueabihf version 13.2.rel1](https://developer.arm.com/-/media/Files/downloads/gnu/13.2.rel1/binrel/arm-gnu-toolchain-13.2.rel1-x86_64-arm-none-linux-gnueabihf.tar.xz?rev=adb0c0238c934aeeaa12c09609c5e6fc&hash=68DA67DE12CBAD82A0FA4B75247E866155C93053).
 The [naming convention](https://wiki-archive.linaro.org/WorkingGroups/ToolChain/FAQ#What_is_the_differences_between_.2BIBw-arm-none-eabi-.2BIB0_and_.2BIBw-arm-linux-gnueabihf.2BIB0.3F_Can_I_use_.2BIBw-arm-linux-gnueabihf.2BIB0_tool_chain_in_bare-metal_environment.3F_How_do_you_know_which_toolchain_binary_to_use_where.3F) for the toolchain is `<architecture>-<vendor>-<ABI>` with:
 - `<architecture>` the target architecture, `arm` in our case.
 - `<vendor>` a specific vendor release, `none` in our case.
