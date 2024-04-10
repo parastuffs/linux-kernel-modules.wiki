@@ -36,7 +36,9 @@ You can force your board to boot on the SD card by pressing the `S2` button and 
 Instead of using cat, use `head`: `$ head -n 1 /dev/mydevice`.
 
 ## My virtual machine cannot ssh to the BBB
-If scanning with `nmap` does not return any result on the `192.168.7.0/24` sub-network, try to add the network interface in the Virtualbox settings.
+If scanning with `nmap` does not return any result on the `192.168.7.0/24` sub-network, make sure that you did **not** select the BeagleBoneBlack in your Virtualbox settings, under `Devices > USB`. This would make the interface unavailable from your host, hence removing the network interface that the guest is not able to manage correctly.
+
+If that does not work, try to add the network interface in the Virtualbox settings.
 1. Shut down your VM
 2. Go to the settings of your VM
 3. Go to `Network`
