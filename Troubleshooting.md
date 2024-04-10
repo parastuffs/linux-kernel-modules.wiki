@@ -34,3 +34,15 @@ You can force your board to boot on the SD card by pressing the `S2` button and 
 `cat` is issuing `read()` calls to your device until it reads an end-of-file (EOF). This happens when the `read()` function returns `0`. While we return a value larger than zero, `cat` keeps on calling `read()`, hence the infinite output.
 
 Instead of using cat, use `head`: `$ head -n 1 /dev/mydevice`.
+
+## My virtual machine cannot ssh to the BBB
+If scanning with `nmap` does not return any result on the `192.168.7.0/24` sub-network, try to add the network interface in the Virtualbox settings.
+1. Shut down your VM
+2. Go to the settings of your VM
+3. Go to `Network`
+4. Go to the `Adapter 2` tab
+5. Enable it with the following settings:
+  - `Attached to: Bridged Adapter`
+  - `Name: ` <-- select the name of the USB network interface created by the BBB
+
+`ip a` might still not see the proper interface, but you should be able to establish an SSH connection on the address `192.168.7.2`.
