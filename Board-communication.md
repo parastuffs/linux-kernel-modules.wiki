@@ -17,7 +17,7 @@ Connect them correctly to a USB-to-UART converter:
 
 Once it's done, power the board.
 You should see a new device appear in your `/dev` directory, such as `/dev/ttyUSB0`.
-Note that if you're using a virtual machine, you might need to activate the USB to UART converter (see [this screenshot](https://raw.githubusercontent.com/wiki/parastuffs/linux-kernel-modules/images/VM-FTDI.png)).
+Note that if you're using a virtual machine, you might need to activate the USB to UART converter (see [this screenshot](https://raw.githubusercontent.com/wiki/parastuffs/linux-kernel-modules/images/VM-FTDI.png) if using an FTDI cable, if you are using a CH340 converter check `QinHeng Electronics USB Serial [0264]`).
 
 We can now connect to that device, for example using `minicom` (you may need to install it first).
 According to [eLinux wiki](https://elinux.org/Beagleboard:BeagleBone_Black_Serial), the baudrate is 115200 and all other communication parameters are the defaults.
