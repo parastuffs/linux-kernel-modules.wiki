@@ -48,3 +48,7 @@ If that does not work, try to add the network interface in the Virtualbox settin
   - `Name: ` <-- select the name of the USB network interface created by the BBB
 
 `ip a` might still not see the proper interface, but you should be able to establish an SSH connection on the address `192.168.7.2`.
+
+## When compiling the kernel, I get `error junk at end of line first unrecognized character is #`
+In the folder containing the Linux 4.19 kernel source, open the file `arch/arm/mm/proc-v7.S`.
+On line 640, change the line `.section ".proc.info.init", #alloc` to `.section ".proc.info.init", "a"`.
