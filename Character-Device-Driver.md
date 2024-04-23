@@ -178,7 +178,7 @@ crw------- 1 root root 239, 0 Apr  7 10:17 /dev/dummydriver
 
 The not-so-clean-but-easy way is to manually change the privileges:
 ```
-$ sudo chmod 666 /dev/dummydevice
+$ sudo chmod 666 /dev/dummydriver
 ```
 
 The clean way to do it is actually as easy but requires a few extra steps to add a **udev** rule.
