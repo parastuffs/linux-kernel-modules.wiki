@@ -52,3 +52,8 @@ If that does not work, try to add the network interface in the Virtualbox settin
 ## When compiling the kernel, I get `error junk at end of line first unrecognized character is #`
 In the folder containing the Linux 4.19 kernel source, open the file `arch/arm/mm/proc-v7.S`.
 On line 640, change the line `.section ".proc.info.init", #alloc` to `.section ".proc.info.init", "a"`.
+
+## The kernel version on my BBB is not correct
+If you see another version than expected (such as 3.8) on the BBB, you are probably booting from the emmc rather than the SD card.
+To make sure you are booting from the SD card, remove the power supply (USB cable), press *and hold* the button next to the SD card slot, plug the power supply in. When the blue LEDs start flashing, release the button.
+[Guide here](https://subscription.packtpub.com/book/iot-and-hardware/9781785285059/1/ch01lvl1sec14/booting-your-beaglebone-board-from-a-sd-card)
