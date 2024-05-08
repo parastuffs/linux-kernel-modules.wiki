@@ -60,3 +60,11 @@ To make sure you are booting from the SD card, remove the power supply (USB cabl
 
 ## Kernel compilation tells me `openssl/bio.h not found`
 Install the package `libssl-dev`.
+
+## I forgot the password of my virtual machine account 🙃
+- Restart you VM and hold `shift` in order to display the GRUB menu. It should show you a list of OS names with an asterisk in front of the default option.
+- Using the arrow keys, highlight the default option and press `e`. It should open an editor.
+- Locate the line starting with `linux`. On that line, replace `ro` by `rw` and add `init=/bin/bash` (on the same line).
+- Press `F10` to restart the VM and you should start on a root prompt, i.e. starting with `#`.
+- Change your password using `passwd <username>` (e.g. `passwd dlh`).
+- Restart the VM again and *voilà*.
