@@ -57,3 +57,6 @@ On line 640, change the line `.section ".proc.info.init", #alloc` to `.section "
 If you see another version than expected (such as 3.8) on the BBB, you are probably booting from the emmc rather than the SD card.
 To make sure you are booting from the SD card, remove the power supply (USB cable), press *and hold* the button next to the SD card slot, plug the power supply in. When the blue LEDs start flashing, release the button.
 [Guide here](https://subscription.packtpub.com/book/iot-and-hardware/9781785285059/1/ch01lvl1sec14/booting-your-beaglebone-board-from-a-sd-card)
+
+## Kernel compilation tells me `openssl/bio.h not found`
+Install the package `libssl-dev`.
