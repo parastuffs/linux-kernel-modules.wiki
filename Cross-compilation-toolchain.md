@@ -38,7 +38,7 @@ debian@bbb:~$ uname -r
 ```
 
 If you installed the [pre-built image](https://github.com/parastuffs/linux-kernel-modules/wiki/Linux-installation#installing-a-pre-built-image-on-a-microsd-card), it should be version 4.19.x.
-Download the full source tree at that specific version from [Beagleboard GitHub](https://github.com/beagleboard/linux/tree/4.19) or from [TI](https://git.ti.com/cgit/ti-linux-kernel/ti-linux-kernel/?h=linux-4.19.y).
+Download the full source tree at that specific version from [Beagleboard GitHub](https://github.com/beagleboard/linux/tree/4.19) or from [TI](https://git.ti.com/cgit/ti-linux-kernel/ti-linux-kernel/?h=linux-4.19.y). **Make sure you download the same kernel version**, e.g. `4.19.94` according to the output of `uname -r` earlier.
 
 Now to compile a Linux kernel, we need a configuration. It tells us which kernel modules should be compiled, formats to use, platform to target, etc.
 Luckily, it can be retrieved from a running system.
