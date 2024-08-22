@@ -16,7 +16,10 @@ The [naming convention](https://wiki-archive.linaro.org/WorkingGroups/ToolChain/
 - `<vendor>` a specific vendor release, `none` in our case.
 - `<ABI>` to tell if the toolchain is meant to be used in a linux environment or bare-metal (i.e. directly on the hardware), so that the compiler knows if there will be libraries alongside the program to link them or not. In our case, the programs will run on a Linux OS, so our ABI is `linux-gnueabihf`. The `hf` part at the end means **f**loats are managed in **h**ardware.
 
-Extract the content of the archive in a new directory and add it to your `PATH` environment variable (check how to make it permanent for your distribution, otherwise you will need to export it in every new terminal).
+
+> [!TIP]
+> Extract the content of the archive in a new directory and add it to your `PATH` environment variable (check how to make it permanent for your distribution, otherwise you will need to export it in every new terminal).
+
 ```
 $ wget https://developer.arm.com/-/media/Files/downloads/gnu/13.2.rel1/binrel/arm-gnu-toolchain-13.2.rel1-x86_64-arm-none-linux-gnueabihf.tar.xz
 $ sudo mkdir -p /opt/arm-gnu-toolchain-13.2.rel1-x86_64-arm-none-linux-gnueabihf
