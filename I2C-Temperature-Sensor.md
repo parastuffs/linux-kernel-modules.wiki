@@ -199,6 +199,7 @@ A code example can be found [in the repository](https://github.com/parastuffs/li
 ## Going further and challenges
 - Add a callback to write data on the device. For example, allow the user to change the configuration of the sensor.
 - Use the ALERT pin to trigger an interruption on a GPIO and light an LED on another GPIO.
+- Create a dump of the sensor behaviour and create a dummy device for offline testing: [https://hackerbikepacker.com/i2c-on-linux](https://hackerbikepacker.com/i2c-on-linux)
 
 
 ## Resources
