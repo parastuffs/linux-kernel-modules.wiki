@@ -5,10 +5,10 @@ Through these pages, you should learn how to build your own linux kernel module 
 1. [Meet the board](https://github.com/parastuffs/linux-kernel-modules/wiki/Board-presentation).
 2. [Communicate with the board](https://github.com/parastuffs/linux-kernel-modules/wiki/Board-communication).
 3. [Prepare the cross-compilation toolchain](https://github.com/parastuffs/linux-kernel-modules/wiki/Cross-compilation-toolchain).
-4. [Build your first LKM for the board](https://github.com/parastuffs/linux-kernel-modules/wiki/Your-first-embedded-LKM).
 
 Once it's done, make your way through these applications:
-1. [Build a character device driver](https://github.com/parastuffs/linux-kernel-modules/wiki/Character-Device-Driver)
+1. [Build your first LKM for the board](https://github.com/parastuffs/linux-kernel-modules/wiki/Your-first-embedded-LKM).
+2. [Build a character device driver](https://github.com/parastuffs/linux-kernel-modules/wiki/Character-Device-Driver)
 
 Guides to develop:
 - Using `ioctl` commands instead or read/write syscalls
