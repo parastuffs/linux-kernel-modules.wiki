@@ -9,12 +9,23 @@ Information about the board still is under embargo for now, more details will co
 > We do so only when the board is powered down!
 
 ## UART connection
-The board UART connections are located to the left of the battery holder.
+The board UART connections are located to the left of the battery holder. 
+
+![board_uart](https://github.com/user-attachments/assets/18d38b37-7d08-4a54-94fc-c08de178f178)
+
+The default configuration is as follows:
+
+|Parameter 	|Value|
+| --- | --- |
+|Baud rate |	115200|
+|Data bits 	|8|
+|Parity 	|None|
+|Stop bits 	|1|
+|Hardware flow control 	|Disabled|
+|Software flow control 	|Enabled|
 
 > [!WARNING]
 > Contrarily to the usual convention, we need to connect `TX` on board side to `TX` on converter side, and `RX` to `RX`.
-
-![board_uart](https://github.com/user-attachments/assets/18d38b37-7d08-4a54-94fc-c08de178f178)
 
 ## Default login
 The default login:password pair is `citro:citro`.
