@@ -53,6 +53,16 @@ Afterwards, install the missing package:
 sudo apt update && sudo apt install lrzsz
 ```
 
-### Transfer files through UART
-On picocom, `CTRL+S` opens a dialog to send a file from host to board, `CTRL+R` does the opposite.
+### Send a file from the board to the host
+```
+citro@board:$ sz filename
+```
+Then hit `ctrl+a ctrl+r`(picocom). A dialog will open to set the directory into which you want to save the file.
+
+### Send a file from the host to the board
+```
+citro@board:$ rz
+```
+A dialog will open to select the file to send to the board.
+The transfer might take a while, **don't close the window**.
 
