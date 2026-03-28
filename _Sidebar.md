@@ -6,10 +6,3 @@
 ## Kernel modules
   * [Hello World -- Start here](https://github.com/parastuffs/linux-kernel-modules/wiki/Your-first-embedded-LKM)
   * [Character Device Driver](https://github.com/parastuffs/linux-kernel-modules/wiki/Character-Device-Driver)
-  * [Control GPIOs](https://github.com/parastuffs/linux-kernel-modules/wiki/Control-GPIOs)
-  * [GPIO Interrupt](https://github.com/parastuffs/linux-kernel-modules/wiki/GPIO-Interrupt)
-  * [LCD Screen](https://github.com/parastuffs/linux-kernel-modules/wiki/LCD-Screen)
-  * [I2C sensor](https://github.com/parastuffs/linux-kernel-modules/wiki/I2C-Temperature-Sensor)
-  * [I2C EEPROM](https://github.com/parastuffs/linux-kernel-modules/wiki/I2C-EEPROM)
-  * [I2C Crypto Core](https://github.com/parastuffs/linux-kernel-modules/wiki/I2C-Crypto-Core)
-## **OLD** [BeagleBoard Black procedure]()
