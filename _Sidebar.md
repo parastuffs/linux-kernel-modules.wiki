@@ -1,6 +1,6 @@
 [LKM Wiki homepage](https://github.com/parastuffs/linux-kernel-modules/wiki)
 ## Initial Setup
-  * [Install Linux](https://github.com/parastuffs/linux-kernel-modules/wiki/Linux-installation)
+  * [Meet your Board](https://github.com/parastuffs/linux-kernel-modules/wiki/Board-presentation)
   * [Communicate with the board](https://github.com/parastuffs/linux-kernel-modules/wiki/Board-communication)
   * [Set up the cross-compilation toolchain](https://github.com/parastuffs/linux-kernel-modules/wiki/Cross-compilation-toolchain)
 ## Kernel modules
