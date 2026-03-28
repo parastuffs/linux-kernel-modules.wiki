@@ -7,19 +7,23 @@ Through these pages, you should learn how to build your own linux kernel module 
 3. [Prepare the cross-compilation toolchain](https://github.com/parastuffs/linux-kernel-modules/wiki/Cross-compilation-toolchain).
 4. [Build your first LKM for the board](https://github.com/parastuffs/linux-kernel-modules/wiki/Your-first-embedded-LKM).
 
-Once it's done, you should make your way towards controlling an LCD display from a kernel module by completing the following steps:
+Once it's done, make your way through these applications:
 1. [Build a character device driver](https://github.com/parastuffs/linux-kernel-modules/wiki/Character-Device-Driver)
-2. [Control GPIOs](https://github.com/parastuffs/linux-kernel-modules/wiki/Control-GPIOs)
-3. [Use interrupts on GPIOs](https://github.com/parastuffs/linux-kernel-modules/wiki/GPIO-Interrupt)
-4. [Write on an LCD display](https://github.com/parastuffs/linux-kernel-modules/wiki/LCD-Screen)
 
-Here are some other modules and features you should explore:
+Guides to develop:
+- Using `ioctl` commands instead or read/write syscalls
+- Ensure concurrent access to your character device using locks
+- Crypto operations in kernel
+- Memory allocation
+
+
+The following guides are not supported in the Citronics board kernel yet.
+- [Control GPIOs](https://github.com/parastuffs/linux-kernel-modules/wiki/Control-GPIOs)
+- [Use interrupts on GPIOs](https://github.com/parastuffs/linux-kernel-modules/wiki/GPIO-Interrupt)
+- [Write on an LCD display](https://github.com/parastuffs/linux-kernel-modules/wiki/LCD-Screen)
 - [Communicating with an I2C sensor](https://github.com/parastuffs/linux-kernel-modules/wiki/I2C-Temperature-Sensor)
 - [Read and write data on an I2C EEPROM](https://github.com/parastuffs/linux-kernel-modules/wiki/I2C-EEPROM)
 - [Timer](https://github.com/parastuffs/linux-kernel-modules/wiki/Timer-in-kernel-modules)
-- ~Communicating with an SPI flash memory~ (Coming next year)
-- Using `ioctl` commands instead or read/write syscalls
-- Ensure concurrent access to your character device using locks
 - Using a [cryptographic co-processor](https://github.com/parastuffs/linux-kernel-modules/wiki/I2C-Crypto-Core)
 
 If you are stuck somewhere, check the [troubleshooting page](https://github.com/parastuffs/linux-kernel-modules/wiki/Troubleshooting).
