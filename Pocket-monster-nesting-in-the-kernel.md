@@ -38,6 +38,9 @@ In order to easily parse the kernel log, you can automatically prepend your prin
 When calling your `pr_*` function, like `pr_info("Module loaded\n");`, you should see it as `kernel_monster: Module loaded`.
 It makes it easy to parse the log by asking `dmesg | grep "kernel_monster"`.
 
+> [!NOTE]
+> Add this definition **before** any include, otherwise you will get a compilation warning as that macro will already have been defined in another header.
+
 
 ## Part A: Monster birth and death
 Write a module that prints a message when loaded and unloaded, and accepts some module parameters:
