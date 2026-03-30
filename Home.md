@@ -8,7 +8,8 @@ Through these pages, you should learn how to build your own linux kernel module 
 
 Once it's done, make your way through these applications:
 1. [Build your first LKM for the board](https://github.com/parastuffs/linux-kernel-modules/wiki/Your-first-embedded-LKM).
-2. [Build a character device driver](https://github.com/parastuffs/linux-kernel-modules/wiki/Character-Device-Driver)
+2. [Create a monster living the kernel](https://github.com/parastuffs/linux-kernel-modules/wiki/Pocket-monster-nesting-in-the-kernel)
+3. [Build a character device driver](https://github.com/parastuffs/linux-kernel-modules/wiki/Character-Device-Driver)
 
 Guides to develop:
 - Using `ioctl` commands instead or read/write syscalls
