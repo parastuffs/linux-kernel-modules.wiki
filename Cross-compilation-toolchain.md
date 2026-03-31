@@ -8,7 +8,7 @@ In particular, we will need:
 > This whole setup is done on the host.
 
 ## Set up your local environment
-Install the relevant development package for your host Linux distribution: `build-essential` for Debian and `base-devel` for Manjaro (Arch).
+Install the relevant development package for your host Linux distribution: `build-essential` for Debian and `base-devel` for Manjaro (Arch), `libssl-dev` and `flex`.
 
 ## Install the right cross-compilation toolchain
 The board CPU is based on an ARM architecture.
