@@ -36,8 +36,8 @@ nmcli --ask dev wifi connect SSID
 
 For an enterprise network such as eduroam, use this configuration, replacing `USERNAME` and `PASSWORD`:
 ```bash
-# nmcli con add type wifi ifname wlan0 con-name eduroam ssid eduroam
-# nmcli con edit id eduroam
+$ sudo nmcli con add type wifi ifname wlan0 con-name eduroam ssid eduroam
+$ sudo nmcli con edit id eduroam
 nmcli> set ipv4.method auto
 nmcli> set 802-1x.eap peap
 nmcli> set 802-1x.phase2-auth mschapv2
