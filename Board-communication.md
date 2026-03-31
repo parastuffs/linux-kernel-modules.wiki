@@ -66,3 +66,6 @@ citro@board:$ rz
 ```
 Then hit `ctrl+a ctrl+s`(picocom). You will see `*** file:` in which you can type the path to the file you want to transfer to your board. You can use the tab key to auto-complete said path.
 
+> [!NOTE]
+> You might need to have `lrzsz` installed on your host machine.
+
