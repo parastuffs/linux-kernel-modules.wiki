@@ -57,12 +57,12 @@ sudo apt update && sudo apt install lrzsz
 ```
 citro@board:$ sz filename
 ```
-Then hit `ctrl+a ctrl+r`(picocom). A dialog will open to set the directory into which you want to save the file.
+Then hit `ctrl+a ctrl+r`(picocom).
+You will see `*** file:`. Just press the `enter` key to download the file.
 
 ### Send a file from the host to the board
 ```
 citro@board:$ rz
 ```
-A dialog will open to select the file to send to the board.
-The transfer might take a while, **don't close the window**.
+Then hit `ctrl+a ctrl+s`(picocom). You will see `*** file:` in which you can type the path to the file you want to transfer to your board. You can use the tab key to auto-complete said path.
 
