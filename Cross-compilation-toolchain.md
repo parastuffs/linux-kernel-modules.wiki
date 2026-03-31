@@ -45,6 +45,9 @@ $ git submodule update
 $ cd lemon-image
 ```
 
+> [!NOTE]
+> The `update` phase might take a little while (8 to 30 minutes).
+
 To compile a Linux kernel, we need a configuration. It tells us which kernel modules should be compiled, formats to use, platform to target, etc.
 Luckily, it can be retrieved from a running system.
 From the board:
