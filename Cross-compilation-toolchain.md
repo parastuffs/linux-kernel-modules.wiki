@@ -38,7 +38,7 @@ The last command should help you make sure the process worked.
 To cross-build a kernel module meant for another platform, we need the Linux kernel corresponding to that very platform.
 Citronics maintains a repository with the one we need.
 ```bash
-$ git clone git@github.com:Citronics/lemon-image.git
+$ git clone https://github.com/Citronics/lemon-image.git
 $ cd lemon-image
 $ git submodule init
 $ git submodule update
