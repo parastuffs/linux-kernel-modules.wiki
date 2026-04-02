@@ -16,6 +16,7 @@ Guides to develop:
 - Ensure concurrent access to your character device using locks
 - Crypto operations in kernel
 - Memory allocation
+- USB device driver
 
 
 The following guides are not supported in the Citronics board kernel yet.
