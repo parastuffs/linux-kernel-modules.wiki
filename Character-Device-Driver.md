@@ -115,21 +115,31 @@ Check the documentation for [`copy_to_user`](https://archive.kernel.org/oldlinux
 ```C
 #include <linux/uaccess.h>
 
-static char buffer[255];
+#define BUFFER_SIZE 255
+
+static char buffer[BUFFER_SIZE];
 static size_t buffer_pointer;
 
 /* Read callback */
 static ssize_t driver_read(struct file *File, char *user_buffer, size_t count, loff_t *offs) {
 	size_t to_copy, not_copied, delta;
 
-	/* Amount of data to copy */
-	to_copy = min(count, buffer_pointer);
+	/* If current file position is larger than buffer size, simply return 0 */
+	if (*offs >= BUFFER_SIZE)
+		return 0;
 
-	/* Copy data to user, returns the amount of byte that weren't copied. */
-	not_copied = copy_to_user(user_buffer, buffer, to_copy);
+	/* Amount of data to copy, minimum between count asked by user, and what is actually readable on the buffer:
+	 * total data written (buffer_pointer) and current file pointer (*offs) */
+	to_copy = min(count, buffer_pointer - *offs);
+
+	/* Copy data to user, returns the amount of byte that weren't copied. Start from the current file pointer. */
+	not_copied = copy_to_user(user_buffer, buffer + *offs, to_copy);
 
 	/* Calculate delta */
 	delta = to_copy - not_copied;
+
+	/* Update offset */
+	*offs += delta;
 
 	return delta;
 }
@@ -138,15 +148,23 @@ static ssize_t driver_read(struct file *File, char *user_buffer, size_t count, l
 static ssize_t driver_write(struct file *File, const char *user_buffer, size_t count, loff_t *offs) {
 	size_t to_copy, not_copied, delta;
 
-	/* Amount of data to copy */
-	to_copy = min(count, sizeof(buffer));
+	if (*offs > BUFFER_SIZE)
+		return -ENOSPC;
 
-	/* Copy data to user, returns the amount of byte that weren't copied. */
-	not_copied = copy_from_user(buffer, user_buffer, to_copy);
-	buffer_pointer = to_copy;
+	/* Amount of data to copy */
+	to_copy = min(count, BUFFER_SIZE - *offs);
+
+	/* Copy data from user, returns the amount of byte that weren't copied. Append data to buffer.
+	 * If you don't want to append, ignore *offs. */
+	not_copied = copy_from_user(buffer + *offs, user_buffer, to_copy);
 
 	/* Calculate delta */
 	delta = to_copy - not_copied;
+
+	*offs += delta;
+
+	/* Update buffer pointer. If appending data, change it to *offs. If not, to to_copy. */
+	buffer_pointer = *offs;
 
 	return delta;
 }
