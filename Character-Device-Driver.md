@@ -66,7 +66,7 @@ static int __init ModuleInit(void) {
 	printk("read-write: Device number major: %d, minor: %d registered\n", MAJOR(my_device_number), MINOR(my_device_number));
 
 	/* Create device class */
-	if ( (my_class = class_create(THIS_MODULE, DRIVER_CLASS)) == NULL) {
+	if ( (my_class = class_create(DRIVER_CLASS)) == NULL) {
 		printk("Device class can't be created\n");
 		goto ClassError;
 	}
@@ -116,11 +116,11 @@ Check the documentation for [`copy_to_user`](https://archive.kernel.org/oldlinux
 #include <linux/uaccess.h>
 
 static char buffer[255];
-static int buffer_pointer;
+static size_t buffer_pointer;
 
 /* Read callback */
 static ssize_t driver_read(struct file *File, char *user_buffer, size_t count, loff_t *offs) {
-	int to_copy, not_copied, delta;
+	size_t to_copy, not_copied, delta;
 
 	/* Amount of data to copy */
 	to_copy = min(count, buffer_pointer);
@@ -136,7 +136,7 @@ static ssize_t driver_read(struct file *File, char *user_buffer, size_t count, l
 
 /* Write callback */
 static ssize_t driver_write(struct file *File, const char *user_buffer, size_t count, loff_t *offs) {
-	int to_copy, not_copied, delta;
+	size_t to_copy, not_copied, delta;
 
 	/* Amount of data to copy */
 	to_copy = min(count, sizeof(buffer));
@@ -152,10 +152,10 @@ static ssize_t driver_write(struct file *File, const char *user_buffer, size_t c
 }
 ```
 
-Create a Makefile like for any LKM and don't forget to export the `CROSS_COMPILE` and `ARCH` variables.
+Create a Makefile like for any LKM and don't forget to [export the `CROSS_COMPILE` and `ARCH` variables](https://github.com/parastuffs/linux-kernel-modules/wiki/Your-first-embedded-LKM).
 ```Makefile
 obj-m += read_write.o
-KDIR = "/home/dlh/ECAM/Driver_C/Labs/Debian/linux-4.19"
+KDIR = "/home/dlh/dev/lemon-image/build/6.12.y"
 
 all:
 	make -C $(KDIR) M=$(PWD) modules
@@ -172,13 +172,13 @@ A full example is available [in the repository](https://github.com/parastuffs/li
 ## Make the device user-accessible
 As the device is created from within the kernel module that requires superuser privileges to be inserted into the kernel, its access privileges are set for the `root` user:
 ```sh
-debian@beaglebone:~/$ ls -l /dev/dummydriver 
+citro@board:~/$ ls -l /dev/dummydriver 
 crw------- 1 root root 239, 0 Apr  7 10:17 /dev/dummydriver
 ```
 
 The not-so-clean-but-easy way is to manually change the privileges:
 ```
-$ sudo chmod 666 /dev/dummydriver
+citro@board:~/$ sudo chmod 666 /dev/dummydriver
 ```
 
 The clean way to do it is actually as easy but requires a few extra steps to add a **udev** rule.
@@ -188,7 +188,7 @@ Take a look at `/etc/udev/rules.d/85-gpio-noroot.rules` for example.
 
 The fields of the rule file is set according to what the kernel knows about the device. We can find the information about our `dummydriver` device using `udevadm`:
 ```sh
-debian@beaglebone:~/LKM$ udevadm info -a -p /sys/class/MyModuleClass/dummydriver 
+citro@board:~/LKM$ udevadm info -a -p /sys/class/MyModuleClass/dummydriver 
 
 Udevadm info starts with the device specified by the devpath and then
 walks up the chain of parent devices. It prints for every device
@@ -210,7 +210,7 @@ KERNEL=="dummydriver", SUBSYSTEM=="MyModuleClass", MODE="0666"
 
 Add the file in `/etc/udev/rules.d/` and *voilà*. If we reload the kernel module, the permissions should now be set correctly for the user to have access to the device:
 ```sh
-debian@beaglebone:~/LKM/read_write$ ls -l /dev/dummydriver 
+citro@board:~/LKM/read_write$ ls -l /dev/dummydriver 
 crw-rw-rw- 1 root root 238, 0 Apr  7 10:27 /dev/dummydriver
 ```
 
@@ -219,8 +219,8 @@ crw-rw-rw- 1 root root 238, 0 Apr  7 10:27 /dev/dummydriver
 ## Play with the device from CLI
 You can write and read data from the device using the `echo` command.
 ```sh
-debian@beaglebone:~/LKM/read_write$ echo "Hello" > /dev/dummydriver 
-debian@beaglebone:~/LKM/read_write$ head -n 1 /dev/dummydriver 
+citro@board:~/LKM/read_write$ echo "Hello" > /dev/dummydriver 
+citro@board:~/LKM/read_write$ head -n 1 /dev/dummydriver 
 Hello
 ```
 
