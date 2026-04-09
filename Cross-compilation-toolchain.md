@@ -77,6 +77,7 @@ Edit `build-all-kernels.sh` as follows (`<` is a line to remove, `>` a line to a
 <    cd "$BUILD_DIR/.."
 <    mv ./*.deb "$OUTPUT_DIR"
 ```
+The full updated script is available in the repo [here](https://github.com/parastuffs/linux-kernel-modules/blob/main/scripts/build-all-kernels.sh).
 
 Execute the script that will build the kernel headers (not the full kernel, would take too long):
 ```bash
