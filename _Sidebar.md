@@ -5,5 +5,5 @@
   * [Set up the cross-compilation toolchain](https://github.com/parastuffs/linux-kernel-modules/wiki/Cross-compilation-toolchain)
 ## Kernel modules
   * [Hello World -- Start here](https://github.com/parastuffs/linux-kernel-modules/wiki/Your-first-embedded-LKM)
-  * [Character Device Driver](https://github.com/parastuffs/linux-kernel-modules/wiki/Character-Device-Driver)
   * [Monster in the kernel](https://github.com/parastuffs/linux-kernel-modules/wiki/Pocket-monster-nesting-in-the-kernel)
+  * [Character Device Driver](https://github.com/parastuffs/linux-kernel-modules/wiki/Character-Device-Driver)
