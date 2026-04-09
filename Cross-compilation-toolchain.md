@@ -58,7 +58,7 @@ citro@board:~$ sudo modprobe configs
 citro@board:~$ zcat /proc/config.gz > .config
 ```
 
-Then from your host computer, navigate to the folder where you extracted the Linux source tree and fetch the file (see [how to do it](https://github.com/parastuffs/linux-kernel-modules/wiki/Board-communication#send-and-receive-files)).
+Then from your host computer, navigate to the folder where you extracted the Linux source tree and download the file from the board (see [how to do it](https://github.com/parastuffs/linux-kernel-modules/wiki/Board-communication#send-and-receive-files)).
 
 Retrieve a second file named `Module.symvers`, located on your board in `/usr/src/linux-headers-6.12.0-citronics-lemon/Module.symvers`.
 
