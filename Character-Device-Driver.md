@@ -201,8 +201,7 @@ citro@board:~/$ sudo chmod 666 /dev/dummydriver
 
 The clean way to do it is actually as easy but requires a few extra steps to add a **udev** rule.
 Those rules tell the kernel what privileges to set for new devices.
-They are stored in `/dev/udev/rules.d/` and their filename starts with a priority (the higher the value, the lower the priority).
-Take a look at `/etc/udev/rules.d/85-gpio-noroot.rules` for example.
+They are stored in `/etc/udev/rules.d/` and their filename starts with a priority (the higher the value, the lower the priority).
 
 The fields of the rule file is set according to what the kernel knows about the device. We can find the information about our `dummydriver` device using `udevadm`:
 ```sh
