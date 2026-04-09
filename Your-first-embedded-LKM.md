@@ -56,11 +56,11 @@ license:        GPL
 depends:        
 name:           hello
 vermagic:       6.12.0-citronics-lemon SMP preempt mod_unload modversions ARMv7 p2v8
-debian@beaglebone:~/LKM$ sudo insmod hello.ko
-debian@beaglebone:~/LKM$ lsmod | grep hello
+citro@board:~/LKM$ sudo insmod hello.ko
+citro@board:~/LKM$ lsmod | grep hello
 hello                  12288  0
-debian@beaglebone:~/LKM$ sudo rmmod hello
-debian@beaglebone:~/LKM$ sudo dmesg | tail -n 3
+citro@board:~/LKM$ sudo rmmod hello
+citro@board:~/LKM$ sudo dmesg | tail -n 3
 [12101.011304] hello: loading out-of-tree module taints kernel.
 [12101.011714] Hello kernel!
 [12116.336846] Goodbye, Kernel :'(
