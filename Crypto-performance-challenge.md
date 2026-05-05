@@ -38,6 +38,10 @@ conservative
 
 Note that we reuse the same IV for multiple encryptions. **This is highly cryptographically insecure**, but fine for benchmarking.
 
+## Tasks
+- [ ] Add the maximum temperature recorded in the `stats` file, so that you can better evaluate how close you got from the threshold.
+- [ ] Get the highest possible score.
+
 ## Strategies
 - Global load regulation based on temperature: when the maximum temperature gets too high, make the running threads sleep.
 - Local load regulation: make threads sleep based on the temperature of the core they are running on.
