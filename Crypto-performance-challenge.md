@@ -40,6 +40,7 @@ Note that we reuse the same IV for multiple encryptions. **This is highly crypto
 
 ## Tasks
 - [ ] Add the maximum temperature recorded in the `stats` file, so that you can better evaluate how close you got from the threshold.
+- [ ] The benchmark should be stopped if we reach the threshold temperature on any core.
 - [ ] Get the highest possible score.
 
 ## Strategies
@@ -51,6 +52,7 @@ Note that we reuse the same IV for multiple encryptions. **This is highly crypto
 ## Limitations and unknown at the moment
 - Why don't we have a `cpufreq` subfolder in `/sys/devices/system/cpu/cpu*/`, even though the parameter `CONFIG_CPU_FREQ=y` is baked into the kernel? Without it, we don't have control over the CPU governor.
 - Why can't we manage which CPU is online, even though `CONFIG_HOTPLUG_CPU=y` is active in the kernel? It should be in `/sys/devices/system/cpu/cpu*/online`, allowing us to disable some core, lowering the power dissipation, potentially increasing the frequency of the remaining cores.
+- The read operation on a procfs interface is not atomic, there could be race conditions on the information we see. Not a significant problem at this level, as it's mainly for debug and coarse monitoring purposes.
 
 ## Resources and references
 - https://www.thomas-krenn.com/en/wiki/Setting_of_CPU_Governor_under_Linux
