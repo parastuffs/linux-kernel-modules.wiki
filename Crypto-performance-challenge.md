@@ -36,6 +36,14 @@ citro@board:~/LKM/vault$ cat /sys/module/cpufreq/parameters/default_governor
 conservative
 ```
 
+Note that we reuse the same IV for multiple encryptions. **This is highly cryptographically insecure**, but fine for benchmarking.
+
+## Strategies
+- Global load regulation based on temperature: when the maximum temperature gets too high, make the running threads sleep.
+- Local load regulation: make threads sleep based on the temperature of the core they are running on.
+- Change the duty cycle of the computation load.
+- Anticipate thermal inertia.
+
 ## Limitations and unknown at the moment
 - Why don't we have a `cpufreq` subfolder in `/sys/devices/system/cpu/cpu*/`, even though the parameter `CONFIG_CPU_FREQ=y` is baked into the kernel? Without it, we don't have control over the CPU governor.
 - Why can't we manage which CPU is online, even though `CONFIG_HOTPLUG_CPU=y` is active in the kernel? It should be in `/sys/devices/system/cpu/cpu*/online`, allowing us to disable some core, lowering the power dissipation, potentially increasing the frequency of the remaining cores.
@@ -43,3 +51,5 @@ conservative
 ## Resources and references
 - https://www.thomas-krenn.com/en/wiki/Setting_of_CPU_Governor_under_Linux
 - https://xdaforums.com/t/ref-guide-sabers-guide-on-cpu-governors-i-o-schedulers-and-more.3048957/
+- [Kthread API](https://c-pointers.com/LinuxDeviceDriver/basic_ldd/chapter2_kthreads/p2_bindKthread.html#p2-bindkthread-4)
+- [Thermal zone Sysfs API](https://docs.kernel.org/driver-api/thermal/sysfs-api.html)
