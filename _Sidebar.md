@@ -7,3 +7,4 @@
   * [Hello World -- Start here](https://github.com/parastuffs/linux-kernel-modules/wiki/Your-first-embedded-LKM)
   * [Monster in the kernel](https://github.com/parastuffs/linux-kernel-modules/wiki/Pocket-monster-nesting-in-the-kernel)
   * [Character Device Driver](https://github.com/parastuffs/linux-kernel-modules/wiki/Character-Device-Driver)
+  * [Crypto Performance Challenge](https://github.com/parastuffs/linux-kernel-modules/wiki/Crypto-performance-challenge)
