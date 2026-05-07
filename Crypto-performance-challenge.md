@@ -37,7 +37,7 @@ The main zones that will be of interest to us thus are 5 through 8, the `cpu*-th
 
 ## How the kernel module code is structured
 The following section explains how the different parts of the LKM work. It is essential you understand how it all interface, but you don't need to implement everything by hand.
-The complete module and Makefile are available in the [repository]().
+The complete module and Makefile are available in the [repository](https://github.com/parastuffs/linux-kernel-modules/tree/main/LKM/crypto_challenge).
 
 The module works with five threads: one **control** thread and four **worker** threads.
 - The control thread job is to regulate the activity of the worker threads in order to respect the thermal budget.
