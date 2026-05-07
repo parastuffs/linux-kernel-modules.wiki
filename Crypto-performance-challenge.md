@@ -1,21 +1,21 @@
 # Crypto operations optimisation challenge
 In this challenge, you will have a complete ready-to-use kernel module doing cryptographic operations. Your aim is to maximise the computations done in 60 seconds whilst managing the thermal budget of the SoC.
 
-This guide will start with the presentation of some control and monitoring features (usualy) present on the board, then detail the structure of the kernel module, before giving you a checklist of strategies you can try to optimise your regulation.
+This guide will start with the presentation of some control and monitoring features (usually) present on the board, then detail the structure of the kernel module, before giving you a checklist of strategies you can try to optimise your regulation.
 
 ## SoC and frequency management
 The main SoC on the board is a [Quad-core 32-bit Qualcomm Krait 400 CPU](https://github.com/Citronics/limeboard/blob/main/docs/datasheet.md) to can go up to 2.26GHz.
-Usualy, if the kernel has been compiled with `CONFIG_CPU_FREQ=y`, we have some information on the CPU frequency exposed in `/sys/devices/system/cpu/cpu*/cpufreq/`, where `cpu*` is each of the cores inside the CPU. Among other things, we can find the *governor* settings, which manages the dynamic frequency scaling (DVFS) of the CPU, based on the load, temperature, voltage, etc.
+Usually, if the kernel has been compiled with `CONFIG_CPU_FREQ=y`, we have some information on the CPU frequency exposed in `/sys/devices/system/cpu/cpu*/cpufreq/`, where `cpu*` is each of the cores inside the CPU. Among other things, we can find the *governor* settings, which manages the dynamic frequency scaling (DVFS) of the CPU, based on the load, temperature, voltage, etc.
 Similarly, if the kernel was compiled with `CONFIG_HOTPLUG_CPU=y`, an interface is exposed in the same `cpu*` folder to enable/disable individual cores, allowing us to manage the thermal load and power management.
 
-Both options are loaded in the board kernel. Yet, neither interfaces are available. At the moment, it is yet unclear wether it's a Linux implementation quirk or a Qualcom SoC feature.
+Both options are loaded in the board kernel. Yet, neither interfaces are available. At the moment, it is yet unclear whether it's a Linux implementation quirk or a Qualcom SoC feature.
 
 You will thus need to find other avenues to manage the board thermal budget.
 
 ## Temperature monitoring
 Several temperature sensors are embedded in the board and are exposed through *thermal zones*.
 
-They can be checkd from userspace like so:
+They can be checked from userspace like so:
 ```bash
 citro@board:~$ for i in /sys/class/thermal/thermal_zone*; do echo "$i: $(cat $i/type)"; done
 /sys/class/thermal/thermal_zone0: pm8841-thermal
@@ -40,7 +40,7 @@ The following section explains how the different parts of the LKM work. It is es
 The complete module and Makefile are available in the [repository]().
 
 The module works with five threads: one **control** thread and four **worker** threads.
-- The control thread job is to regulate the activity of the worker threads in order to respect the thermal bugdet.
+- The control thread job is to regulate the activity of the worker threads in order to respect the thermal budget.
 - The worker thread do crypto operations with no other purpose than CPU loading. It's also pinned to one of the four SoC cores.
 - In the background, a timer triggers a sampling function that logs the temperature on each core every 100ms.
 - A procfs entry is created at `/proc/crypto_challenge/stats` exposing some info on the challenge.
@@ -98,7 +98,7 @@ static struct challenge_ctx ctx;
 - Set on and off delays for the default (and crude) regulation
 - Set the thermal zones to monitor
 - Create the procfs entry
-- Call the `start_worker` prodecure to launch the worker threads
+- Call the `start_worker` procedure to launch the worker threads
 - Create and run the control thread
 
 `mod_exit` when removing the module:
@@ -153,16 +153,50 @@ msleep(ctx.duty_off_ms);
 ```
 It works by changing a variable in the global context that is checked by the worker threads to know if they can do crypto operations or not.
 
-**This is what you will need to adjust.**
+> [!TIP]
+> This is what you will need to adjust.
 
 ### Worker threads
+Workers are initiated in `start_worker()`, filling the `worker` structure.
+- Allocate memory to the buffer
+- Set the key and IV
+- Select the cryptographic algorithm
+- Create the worker thread
+- Bind the thread to a CPU core
+- Start the thread using `wake_up_process()`
+
+During their life, workers execute `worker_fn()`.
+- It should not stop until another thread/process calls `kthread_stop()` on it.
+- If the global flag `ctx.run` is set to `false` by the manager thread, the worker is set to sleep.
+- Otherwise we do a crypto operation and atomically increment the global operations counter `ctx.ops`.
+
+When we want to kill the worker threads with `stop_worker()`, there is so clean-up to do:
+- Stop the thread
+- Free the crypto structures and buffer
 
 ### Crypto operations
-
-
+In `start_worker()`, we select the AES cipher in CBC mode of operation. By setting a 16-byte key, we also select the block size to be the same size (128-bit).
+The IV is the initialisation vector used by the cryptographic algorithm.
 Note that we reuse the same IV for multiple encryptions. **This is highly cryptographically insecure**, but fine for benchmarking.
 
+In `do_crypto()`, we see the three steps of the encryption process:
+1. Initialisation of the buffer, 4096 bytes in this case.
+2. Set the encryption request up. We see here that the IV can easily be changed for each operation, which we do not.
+3. Actually encrypt the buffer.
+
 ### Procfs exposure
+When created in `mod_init()`, the procfs entry is linked with a `proc_ops` structure to set system call callback (akin to a `file_operations` structure used with character devices).
+
+In that structure, we have but one field set:
+```c
+static const struct proc_ops stats_fops = {
+    .proc_read = stats_read,
+};
+```
+
+In that `stats_read()` callback, we do a `simple_read_from_buffer()`, a shortcut function compared to what we did with raw character devices.
+
+Whenever we to a read operation on the procfs entry, for example doing `cat /proc/crypto_challenge/stats`, we execute this callback and we receive in return a string with information on the benchmark.
 
 ### Sampling
 Sampling starts with a timer setup:
