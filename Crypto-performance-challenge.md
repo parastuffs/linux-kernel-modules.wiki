@@ -272,3 +272,6 @@ But then the even of cpu changing does not seem to fire.
 - https://xdaforums.com/t/ref-guide-sabers-guide-on-cpu-governors-i-o-schedulers-and-more.3048957/
 - [Kthread API](https://c-pointers.com/LinuxDeviceDriver/basic_ldd/chapter2_kthreads/p2_bindKthread.html#p2-bindkthread-4)
 - [Thermal zone Sysfs API](https://docs.kernel.org/driver-api/thermal/sysfs-api.html)
+
+# TODO
+- [ ] Change the scoring system to better favour a high operation count.
