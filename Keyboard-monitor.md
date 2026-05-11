@@ -33,7 +33,7 @@ kbdmon input_handler
 Keep in mind that we will not be developing a full-fledged keyboard driver, but rather a consumer of standardised input events.
 
 ## Passive keyboard event parser
-The full driver is [available in the repository]().
+The full driver is [available in the repository](https://github.com/parastuffs/linux-kernel-modules/blob/main/LKM/Keyboard_monitor/kbdmon.c).
 
 An input handler first needs a structure defining a bunch of callbacks:
 ```c
@@ -101,7 +101,7 @@ Each event has a type, a code and a value.
   - 1 → key pressed
   - 2 → key held on
 
-**Compile and observe the behaviour of the basic input handler [in the repository]().**
+**Compile and observe the behaviour of the basic input handler [in the repository](https://github.com/parastuffs/linux-kernel-modules/blob/main/LKM/Keyboard_monitor/kbdmon.c).**
 
 ## Sequence detector
 Update `kbdmon_event` to catch a specific key press combination or sequence. You might need to create an internal buffer and/or structure to store the successive key presses.
