@@ -122,9 +122,35 @@ Here are the functions and type you can use to that end:
 - `ktime_t` variable type for time
 - `ktime_get()` get current time
 - `s64 ktime_to_ns(ktime_t t)` convert `t` to nanoseconds (returns an `s64`, signed 64 bits)
-- `ktime_t ktime_sub(ktime_t a, ktim_t b)` to get time delta between b (older) and a (newer)
-- `s64 div64_s64(s64 a, s64 b)` to do a 64-bit division as the board SoC can't do it
+- `ktime_t ktime_sub(ktime_t a, ktim_t b)` to get time delta between `b` (older) and `a` (newer)
+- `s64 div64_s64(s64 a, s64 b)` to do a 64-bit division as the board SoC can't do it, don't forget to `#include <linux/math64.h>`
 
+
+## Keylogger
+You might already have noticed by now that the input handler would make a fine [keylogger](https://en.wikipedia.org/wiki/Keystroke_logging), registering each key stroke and then exfiltrate them to a nefarious entity.
+Update your monitor to register the keystrokes and periodically print them to the kernel log as a proof-of-concept.
+For that, you will need to:
+- Set up a buffer (say of 256 bytes)
+- Register the key presses to the buffer when the occur (in `kbdmon_event`) → Register **only** the key presses, not the key release or keys being held on!
+- Set up a timer like in the [crypto challenge](https://github.com/parastuffs/linux-kernel-modules/wiki/Crypto-performance-challenge#sampling):
+```c
+static struct timer_list exfil_timer;
+static void exfiltrate(struct timer_list *t)
+{
+    /* Exfiltrate data here */
+    mod_timer(&exfil_timer, jiffies + 10 * HZ);
+}
+static int __init init_mod(void)
+{
+    timer_setup(&exfil_timer, exfiltrate, 0);
+    mod_timer(&exfil_timer, jiffies + 10 * HZ);
+    return 0
+}
+static void __exit exit_mod(void)
+{
+    del_timer_sync(&exfil_timer);
+}
+```
 
 
 ## Going further
