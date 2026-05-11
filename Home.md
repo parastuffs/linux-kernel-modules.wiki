@@ -11,9 +11,7 @@ Once it's done, make your way through these applications:
 2. [Create a monster living the kernel](https://github.com/parastuffs/linux-kernel-modules/wiki/Pocket-monster-nesting-in-the-kernel)
 3. [Build a character device driver](https://github.com/parastuffs/linux-kernel-modules/wiki/Character-Device-Driver)
 4. [Crypto Performance Challenge](https://github.com/parastuffs/linux-kernel-modules/wiki/Crypto-performance-challenge)
-
-Guides to develop:
-- USB device driver
+5. [Keyboard Monitor](https://github.com/parastuffs/linux-kernel-modules/wiki/Keyboard-monitor)
 
 
 The following guides are not supported in the Citronics board kernel yet.
