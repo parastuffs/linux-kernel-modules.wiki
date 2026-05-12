@@ -159,7 +159,7 @@ module_exit(kernel_monster_exit);
 > Don't forget to clean up everything you started or initialised in the kernel when you unload the module.
 
 
-## Bonus: `/proc` interface
+## Part D: `/proc` interface
 Reading the monster status in kernel log is cumbersome, expose it in a read-only procfs file `/proc/kernel_monster`.
 This will be our first example of kernel-to-userspace interface, without needing a character device.
 
