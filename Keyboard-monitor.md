@@ -114,7 +114,7 @@ Note that you first need to be able to detect capital letters, a combination of 
 
 
 ## Timing measurement
-Precise timing measurement between two key presses can be really useful to protect again a [Rubber Ducky Attack](https://plurilock.com/glossary/rubber-ducky-attack/), where key strokes are sent to the computer at inhuman speed.
+Precise timing measurement between two key presses can be really useful to protect against a [Rubber Ducky Attack](https://plurilock.com/glossary/rubber-ducky-attack/), where key strokes are sent to the computer at inhuman speed.
 The kernel has a way to keep track of time in a precise fashion using `ktime`.
 
 This exercise has two stages:
