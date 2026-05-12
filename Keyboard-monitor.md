@@ -32,6 +32,9 @@ kbdmon input_handler
 
 Keep in mind that we will not be developing a full-fledged keyboard driver, but rather a consumer of standardised input events.
 
+> [!NOTE]
+> Watch out that the top left USB port is [not connected to the SoC](https://github.com/Citronics/limeboard/blob/main/docs/known-issues-and-limitations.md).
+
 ## Passive keyboard event parser
 The full driver is [available in the repository](https://github.com/parastuffs/linux-kernel-modules/blob/main/LKM/Keyboard_monitor/kbdmon.c).
 
