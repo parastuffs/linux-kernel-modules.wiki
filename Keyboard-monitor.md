@@ -128,6 +128,8 @@ Here are the functions and type you can use to that end:
 - `ktime_t ktime_sub(ktime_t a, ktim_t b)` to get time delta between `b` (older) and `a` (newer)
 - `s64 div64_s64(s64 a, s64 b)` to do a 64-bit division as the board SoC can't do it, don't forget to `#include <linux/math64.h>`
 
+You can use [`xdotool`](https://github.com/jordansissel/xdotool) to emulate keyboard events.
+
 
 ## Keylogger
 You might already have noticed by now that the input handler would make a fine [keylogger](https://en.wikipedia.org/wiki/Keystroke_logging), registering each key stroke and then exfiltrate them to a nefarious entity.
